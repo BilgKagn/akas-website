@@ -1,7 +1,7 @@
 {
   "name": "Matematik Ustası",
   "short_name": "MatikApp",
-  "description": "Çocuklar için eğlenceli toplama ve çıkarma uygulaması",
+  "description": "Çocuklar için toplama-çıkarma, çarpım tablosu ve okuma çalışma uygulaması",
   "start_url": "/matik/",
   "scope": "/matik/",
   "display": "standalone",

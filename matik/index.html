@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/matik/math_icon_192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   * { -webkit-tap-highlight-color: transparent; }
@@ -174,6 +174,7 @@
   .lv1 .lv-badge{background:#43e97b;}
   .lv2 .lv-badge{background:#4fc3f7;}
   .lv3 .lv-badge{background:#f5576c;}
+  .lv4 .lv-badge{background:#8e24aa;}
 
   /* ── Score bar ── */
   .scorebar {
@@ -325,6 +326,82 @@
 
   .hidden{display:none!important;}
 
+  /* ── Çarpım modu renkleri ── */
+  body.carp { --card-border:#FF9800; --op-color:#7C4DFF; }
+  body.carp .app-title { text-shadow: 0 4px 14px rgba(0,0,0,.18), 0 2px 0 rgba(255,152,0,.55); }
+
+  /* ── Ana menü ── */
+  .home-card .lv-icon { font-size: 2.2rem; }
+  .home-card.h1 { border-color:#FFD600; }
+  .home-card.h2 { border-color:#FF9800; }
+  .home-card.h3 { border-color:#4fc3f7; }
+  .home-card .lv-badge { background:#5c6bc0; }
+  .home-card.h2 .lv-badge { background:#FF9800; }
+  .home-card.h3 .lv-badge { background:#0288d1; }
+
+  /* ══ OKUMA USTASI (kendi alanında) ══ */
+#okuma{color-scheme:light;--bg:light-dark(#fffaf0,#141a26);--paper:light-dark(#ffffff,#1d2535);--ink:light-dark(#1b2333,#eef2f8);--mute:light-dark(#5d6677,#a3adbf);--line:light-dark(#dbe6f5,#2c3850);--blue:light-dark(#1f56d6,#7fa6ff);--yel:#ffc928;--coral:#f0573f;--green:light-dark(#1d8a4e,#5fd394);--h1:light-dark(#1f56d6,#8fb2ff);--h2:light-dark(#d2401f,#ff8d72)}
+#okuma *{box-sizing:border-box;min-width:0}
+#okuma{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 'Baloo 2',sans-serif;overflow-x:clip}
+#okuma button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--paper);padding:8px 16px}
+#okuma button:focus-visible,#okuma input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#okuma .wrap{max-width:880px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+#okuma .hide{display:none!important}
+@media (prefers-reduced-motion:reduce){#okuma *,#okuma *::before,#okuma *::after{animation:none!important;transition:none!important}}
+#okuma header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+#okuma header h1{font:900 clamp(28px,6vw,40px)/1.05 'Baloo 2',sans-serif;margin:0;flex:1 1 auto}
+#okuma header h1 span{background:var(--yel);color:#1b2333;padding:0 8px;border-radius:10px}
+#okuma .who{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+#okuma .who input{font:700 16px 'Baloo 2',sans-serif;width:130px;min-height:40px;border:2px solid var(--line);border-radius:12px;padding:4px 10px;background:var(--paper);color:var(--ink)}
+#okuma nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+#okuma nav button{font-weight:800;flex:1 1 0}
+#okuma nav button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#okuma .picker{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:14px}
+#okuma .picker button{flex:none;scroll-snap-align:start;text-align:start;width:170px;padding:10px 12px}
+#okuma .picker button b{display:block;font-size:15px}
+#okuma .picker button small{color:var(--mute);font-size:13px}
+#okuma .picker button.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+#okuma .page{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:22px clamp(16px,4vw,36px);background-image:repeating-linear-gradient(transparent 0 calc(var(--fs)*1.9 - 2px),var(--line) calc(var(--fs)*1.9 - 2px) calc(var(--fs)*1.9));background-position:0 22px;--fs:26px}
+#okuma .page h2{font:700 calc(var(--fs)*1.1)/1.9 Andika,sans-serif;margin:0}
+#okuma .txt{font:400 var(--fs)/1.9 Andika,sans-serif;margin:0}
+#okuma .txt .w{white-space:nowrap}
+#okuma .col .s0{color:var(--h1)}
+#okuma .col .s1{color:var(--h2)}
+#okuma .tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#okuma .tools button.on{background:var(--yel);border-color:var(--yel);color:#1b2333}
+#okuma .watch{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:16px 0}
+#okuma .clock{font:900 clamp(40px,10vw,64px)/1 'Baloo 2',sans-serif;font-variant-numeric:tabular-nums;min-width:4ch}
+#okuma .big{font-weight:900;font-size:20px;padding:12px 28px;border:0;color:#fff;background:var(--green);border-radius:18px}
+#okuma .big.stop{background:var(--coral)}
+#okuma .result{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:10px}
+#okuma .step{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#okuma .step button{width:48px;font-size:22px;font-weight:900;padding:0}
+#okuma .step output{font:900 26px 'Baloo 2';min-width:2ch;text-align:center}
+#okuma .wpm{font:900 clamp(44px,12vw,72px)/1 'Baloo 2';color:var(--blue)}
+#okuma .cheer{font-weight:800;font-size:18px;margin:6px 0 0}
+#okuma .tries{display:grid;gap:6px;margin-top:12px}
+#okuma .bar{display:grid;grid-template-columns:64px minmax(0,1fr) 56px;align-items:center;gap:8px;font-size:14px}
+#okuma .bar i{display:block;height:18px;border-radius:9px;background:var(--yel)}
+#okuma .bar i.best{background:var(--green)}
+#okuma .bar span:last-child{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+#okuma .note{color:var(--mute);font-size:14px;margin:8px 0 0}
+#okuma .hcard{background:var(--paper);border:2px solid var(--line);border-radius:22px;min-height:220px;display:grid;place-items:center;font:700 clamp(64px,18vw,120px)/1 Andika,sans-serif;margin:12px 0;user-select:none}
+#okuma .hcard.word{font-size:clamp(40px,11vw,76px)}
+#okuma .hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#okuma .hrow .ok{flex:2 1 200px;background:var(--green);color:#fff;border:0;font-weight:900;font-size:22px;min-height:64px}
+#okuma .hrow .skip{flex:1 1 100px;min-height:64px}
+#okuma .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+#okuma .sum div{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px}
+#okuma .sum b{display:block;font:900 34px/1.1 'Baloo 2'}
+#okuma .sum span{color:var(--mute);font-size:14px}
+#okuma h3{font:900 20px 'Baloo 2';margin:20px 0 8px}
+#okuma .empty{color:var(--mute)}
+#okuma #reset{margin-top:24px;font-size:14px;color:var(--mute)}
+#okuma{width:min(900px,100%);margin-top:14px;border-radius:28px;border:3px solid #4fc3f7;box-shadow:0 10px 40px rgba(0,0,0,.14);-webkit-user-select:text;user-select:text}
+#okuma .wrap{padding:16px clamp(12px,3vw,24px) 24px}
+#okuma .who input,#okuma .step output,#okuma .wpm{font-family:'Baloo 2',sans-serif}
+
+
   @media (prefers-reduced-motion: reduce) {
     .sun, .cloud, .star-deco, .fox-inline { animation: none !important; }
     .choice-btn, .level-card, .cel-btn, .back-btn, .progress-bar { transition: none !important; }
@@ -338,15 +415,51 @@
 <div class="cloud c2"></div>
 <div class="cloud c3"></div>
 
-<!-- ══ LEVEL SELECT ══ -->
-<div class="screen" id="screenSelect">
+<!-- ══ ANA MENÜ ══ -->
+<div class="screen" id="screenHome">
   <div class="app-title">🌟 Matematik Ustası</div>
-  <div class="app-sub">Toplama &amp; Çıkarma</div>
+  <div class="app-sub">Toplama · Çarpım · Okuma</div>
 
   <div class="card">
     <div style="text-align:center; margin-bottom:14px;">
       <img src="/matik/math_icon_512.png?v=2" alt="Matematik Ustası" class="app-logo-img">
     </div>
+    <div class="level-title">Bugün ne çalışalım?</div>
+    <div class="level-cards">
+      <div class="level-card home-card h1" onclick="openMath('topla')">
+        <div class="lv-icon">➕</div>
+        <div class="lv-info">
+          <div class="lv-name">Toplama &amp; Çıkarma</div>
+          <div class="lv-desc">4 seviye, 10 soru</div>
+        </div>
+        <div class="lv-badge">Matematik</div>
+      </div>
+      <div class="level-card home-card h2" onclick="openMath('carp')">
+        <div class="lv-icon">✖️</div>
+        <div class="lv-info">
+          <div class="lv-name">Çarpım Tablosu</div>
+          <div class="lv-desc">1 – 9 arası, 3 seviye</div>
+        </div>
+        <div class="lv-badge">Çarpım</div>
+      </div>
+      <div class="level-card home-card h3" onclick="openRead()">
+        <div class="lv-icon">📖</div>
+        <div class="lv-info">
+          <div class="lv-name">Okuma Ustası</div>
+          <div class="lv-desc">Hikâye oku, hece oyunu, ilerleme</div>
+        </div>
+        <div class="lv-badge">Okuma</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LEVEL SELECT ══ -->
+<div class="screen hidden" id="screenSelect">
+  <div class="app-title mTitle">🌟 Matematik Ustası</div>
+  <div class="app-sub" id="mSub">Toplama &amp; Çıkarma</div>
+
+  <div class="card">
     <div class="level-title">Hangi seviyedesin?</div>
     <div class="level-cards">
 
@@ -354,7 +467,7 @@
         <div class="lv-icon">🐣</div>
         <div class="lv-info">
           <div class="lv-name">Seviye 1 — Kolay</div>
-          <div class="lv-desc">Tek basamak + tek basamak &nbsp;(1 – 9)</div>
+          <div class="lv-desc" id="d1"></div>
         </div>
         <div class="lv-badge">Başlangıç</div>
       </div>
@@ -363,7 +476,7 @@
         <div class="lv-icon">🐥</div>
         <div class="lv-info">
           <div class="lv-name">Seviye 2 — Orta</div>
-          <div class="lv-desc">10'lu sayıya tek basamak ekleme / çıkarma (eldesiz, sonuç ≤ 30)</div>
+          <div class="lv-desc" id="d2"></div>
         </div>
         <div class="lv-badge">Orta</div>
       </div>
@@ -372,18 +485,28 @@
         <div class="lv-icon">🦅</div>
         <div class="lv-info">
           <div class="lv-name">Seviye 3 — Zor</div>
-          <div class="lv-desc">İki basamaklı + iki basamaklı (eldesiz)</div>
+          <div class="lv-desc" id="d3"></div>
         </div>
         <div class="lv-badge">Zor</div>
       </div>
 
+      <div class="level-card lv4" id="card4" onclick="startGame(4)">
+        <div class="lv-icon">🚀</div>
+        <div class="lv-info">
+          <div class="lv-name">Seviye 4 — Eldeli</div>
+          <div class="lv-desc">İki basamaklı eldeli toplama ve onluk bozarak çıkarma (sonuç ≤ 100)</div>
+        </div>
+        <div class="lv-badge">Usta</div>
+      </div>
+
     </div>
   </div>
+  <button class="back-btn" onclick="goHome()">← Ana menü</button>
 </div>
 
 <!-- ══ GAME ══ -->
 <div class="screen hidden" id="screenGame">
-  <div class="app-title">🌟 Matematik Ustası</div>
+  <div class="app-title mTitle">🌟 Matematik Ustası</div>
 
   <div class="scorebar">
     <span>⭐ Puan: <b id="score">0</b></span>
@@ -416,6 +539,73 @@
   <button class="back-btn" onclick="goSelect()">← Seviye seç</button>
 </div>
 
+<!-- ══ OKUMA ══ -->
+<div class="screen hidden" id="screenOkuma">
+  <button class="back-btn" style="margin-top:4px" onclick="goHome()">← Ana menü</button>
+  <div id="okuma">
+
+<div class="wrap">
+<header>
+  <h1>Okuma <span>Ustası</span></h1>
+  <label class="who">Okuyan: <input id="name" placeholder="Adı" maxlength="20"></label>
+</header>
+<nav role="tablist">
+  <button role="tab" data-tab="oku" aria-selected="true">Hikâye oku</button>
+  <button role="tab" data-tab="hece" aria-selected="false">Hece oyunu</button>
+  <button role="tab" data-tab="ilerleme" aria-selected="false">İlerlemem</button>
+</nav>
+
+
+<section id="t-oku">
+  <div class="picker" id="picker"></div>
+  <div class="tools">
+    <button id="colBtn" class="on">Heceleri renklendir</button>
+    <button id="smaller" aria-label="Yazıyı küçült">A−</button>
+    <button id="bigger" aria-label="Yazıyı büyüt">A+</button>
+  </div>
+  <article class="page" id="page"><h2 id="sTitle"></h2><p class="txt col" id="sText"></p></article>
+  <div class="watch">
+    <div class="clock" id="clock">0:00</div>
+    <button class="big" id="go">Başla</button>
+    <span class="note" id="wcount"></span>
+  </div>
+  <div class="result hide" id="res">
+    <div class="step">Yanlış okunan kelime:
+      <button id="eMinus" aria-label="Azalt">−</button><output id="eOut">0</output><button id="ePlus" aria-label="Artır">+</button>
+      <button id="save" style="margin-left:auto;font-weight:800;background:var(--blue);color:#fff;border-color:var(--blue)">Kaydet</button>
+    </div>
+    <div id="rScore" class="hide"><div class="wpm" id="wpm"></div><div class="note">doğru kelime / dakika</div><p class="cheer" id="cheer"></p></div>
+  </div>
+  <div class="tries" id="tries"></div>
+  <p class="note">Aynı hikâyeyi 3–4 kez okuyun. Her okumada süre kısalır, çocuk ilerlediğini kendi gözüyle görür. Hikâyeler bu uygulama için yazıldı.</p>
+</section>
+
+
+<section id="t-hece" class="hide">
+  <div class="tools">
+    <button data-mode="hece" class="on">Heceler</button>
+    <button data-mode="kelime">Kelimeler</button>
+  </div>
+  <div class="watch"><div class="clock" id="hClock">1:00</div><button class="big" id="hGo">Başla</button><span class="note" id="hBest"></span></div>
+  <div class="hcard" id="hCard">ba</div>
+  <div class="hrow"><button class="ok" id="hOk" disabled>Okudu ✓</button><button class="skip" id="hSkip" disabled>Atla</button></div>
+  <p class="cheer" id="hRes"></p>
+  <p class="note">1 dakikada okuyabildiği kadar hece ya da kelime. Doğru okuduğunda siz “Okudu”ya basın, takıldığında “Atla”ya.</p>
+</section>
+
+
+<section id="t-ilerleme" class="hide">
+  <div class="sum" id="sum"></div>
+  <h3>Günlük en iyi okuma hızı</h3><div class="tries" id="days"></div>
+  <h3>Hikâyelerdeki rekorlar</h3><div class="tries" id="stories"></div>
+  <button id="reset">Tüm kayıtları sil</button>
+  <span id="resetAsk" class="hide"> Emin misiniz? <button id="resetYes">Evet, sil</button> <button id="resetNo">Vazgeç</button></span>
+  <p class="note">Kayıtlar bu cihazdaki tarayıcıda tutulur.</p>
+</section>
+</div>
+  </div>
+</div>
+
 <!-- ══ CELEBRATE ══ -->
 <div class="celebrate" id="celebrate">
   <div class="celebrate-box">
@@ -446,6 +636,13 @@ const OK=['Aferin! 🎉','Harika! ⭐','Süper! 🚀','Mükemmel! 🌟','Doğru!
 const ERR=['Neredeyse! 😅','Tekrar dene! 💪','Olmadı, devam! 🙂'];
 let score=0,streak=0,lives=3,qCount=0,lv=1,answered=false,correct=0,autoT=null;
 let lastKey='';
+let mode='topla';
+const MODES={
+  topla:{title:'🌟 Matematik Ustası',sub:'Toplama &amp; Çıkarma',
+    d:['Tek basamak + tek basamak &nbsp;(1 – 9)',"10'lu sayıya tek basamak ekleme / çıkarma (eldesiz, sonuç ≤ 30)",'İki basamaklı + iki basamaklı (eldesiz)']},
+  carp:{title:'✖️ Çarpım Ustası',sub:'Çarpım Tablosu',
+    d:['Her iki çarpan da 1 – 5 &nbsp;(en fazla 5×5)','Bir çarpan 1 – 4, diğeri 6 – 9','Karışık — her iki çarpan da 1 – 9']}
+};
 
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
 function buzz(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
@@ -456,11 +653,21 @@ function makeQ(level){
   do { q=genQ(level); key=q.a+q.op+q.b; guard++; }
   while(key===lastKey && guard<20);
   lastKey=key;
-  correct = q.op==='+' ? q.a+q.b : q.a-q.b;
+  correct = q.op==='×' ? q.a*q.b : q.op==='+' ? q.a+q.b : q.a-q.b;
   return q;
 }
 
-function genQ(level){
+function genQ(level){ return mode==='carp' ? genQc(level) : genQt(level); }
+function genQc(level){
+  let a,b;
+  if(level===1){ a=rnd(1,5); b=rnd(1,5); }
+  else if(level===2){
+    const small=rnd(1,4), big=rnd(6,9);
+    if(Math.random()>.5){a=small;b=big;} else {a=big;b=small;}
+  } else { a=rnd(1,9); b=rnd(1,9); }
+  return {a,b,op:'×'};
+}
+function genQt(level){
   let a,b,op;
   if(level===1){
     op=Math.random()>.45?'+':'-';
@@ -475,6 +682,17 @@ function genQ(level){
       const ones=rnd(1,9);
       a=rnd(1,2)*10+ones;       // a ≤ 29
       b=rnd(1,ones);            // eldesiz
+    }
+  } else if(level===4){
+    // Eldeli toplama / onluk bozarak çıkarma, sonuç ≤ 100
+    op=Math.random()>.5?'+':'-';
+    let g=0;
+    if(op==='+'){
+      do{ a=rnd(11,89); b=rnd(11,Math.max(11,100-a)); g++; }
+      while(((a%10)+(b%10)<10 || a+b>100 || a%10===0 || b%10===0) && g<200);
+    } else {
+      do{ a=rnd(21,99); b=rnd(11,a-10); g++; }
+      while(((a%10)>=(b%10) || b%10===0) && g<200);
     }
   } else {
     op=Math.random()>.45?'+':'-';
@@ -495,16 +713,32 @@ function genQ(level){
 function makeChoices(c,q){
   const s=new Set([c]);
   const cands=[];
+  if(q && q.op==='×'){
+    cands.push(q.a*(q.b+1), q.a*(q.b-1));   // komşu çarpım
+    cands.push((q.a+1)*q.b, (q.a-1)*q.b);   // komşu tablo
+    cands.push(q.a+q.b);                     // toplama ile karıştırma
+    cands.push(c+1, c-1, c+2, c-2);
+  } else {
   cands.push(c+1, c-1, c+2, c-2);           // sayma hatası
   cands.push(c+10, c-10);                    // onluk hatası
   if(q) cands.push(q.op==='+' ? q.a-q.b : q.a+q.b); // işlem karıştırma
+  }
   if(c>=10){                                 // basamak yer değiştirme
     const str=String(c);
     const swapped=+ (str.split('').reverse().join(''));
     if(swapped!==c) cands.push(swapped);
   }
-  // karıştır, geçerli olanları ekle
+  const pri=[];
+  if(q && lv===4){
+    if(q.op==='-'){
+      pri.push((Math.floor(q.a/10)-Math.floor(q.b/10))*10 + Math.abs(q.a%10-q.b%10)); // onluk bozmadan büyükten küçüğü çıkarma
+      pri.push(c+10);                       // bozulan onluğu düşmeyi unutma
+    } else {
+      pri.push(c-10);                       // eldeyi eklemeyi unutma
+    }
+  }
   cands.sort(()=>Math.random()-.5);
+  cands.unshift(...pri);
   for(const v of cands){
     if(s.size>=4) break;
     if(v>=0 && v!==c && !s.has(v)) s.add(v);
@@ -516,13 +750,36 @@ function makeChoices(c,q){
 }
 
 /* ── Navigasyon ── */
+function openMath(m){
+  mode=m;
+  document.body.classList.toggle('carp',m==='carp');
+  const M=MODES[m];
+  document.querySelectorAll('.mTitle').forEach(e=>e.textContent=M.title.replace('&amp;','&'));
+  $('mSub').innerHTML=M.sub;
+  [1,2,3].forEach(i=>$('d'+i).innerHTML=M.d[i-1]);
+  $('card4').classList.toggle('hidden',m!=='topla');
+  hide('screenHome');hide('screenOkuma');show('screenSelect');
+  window.scrollTo(0,0);
+}
+function openRead(){
+  document.body.classList.remove('carp');
+  hide('screenHome');hide('screenSelect');hide('screenGame');show('screenOkuma');
+  window.scrollTo(0,0);
+}
+function goHome(){
+  clearTimeout(autoT);
+  $('celebrate').classList.remove('show');
+  document.body.classList.remove('carp');
+  hide('screenSelect');hide('screenGame');hide('screenOkuma');show('screenHome');
+  window.scrollTo(0,0);
+}
 function startGame(level){
   lv=level;score=0;streak=0;lives=3;qCount=0;lastKey='';
   $('score').textContent=0;$('streak').textContent=0;$('lives').textContent='❤️❤️❤️';
   const foxEl=$('fox');
   if(foxEl) foxEl.textContent=FOXES[rnd(0,FOXES.length-1)];
-  $('levelBadge').textContent=level===1?'Seviye 1 — Kolay':level===2?'Seviye 2 — Orta':'Seviye 3 — Zor';
-  show('screenGame');hide('screenSelect');
+  $('levelBadge').textContent=level===1?'Seviye 1 — Kolay':level===2?'Seviye 2 — Orta':level===3?'Seviye 3 — Zor':'Seviye 4 — Eldeli';
+  show('screenGame');hide('screenSelect');hide('screenHome');
   window.scrollTo(0,0);
   renderQ();
 }
@@ -616,6 +873,128 @@ function confetti(n){
 function $(id){return document.getElementById(id);}
 function show(id){$(id).classList.remove('hidden');}
 function hide(id){$(id).classList.add('hidden');}
+
+/* ══ OKUMA USTASI ══ */
+(()=>{
+const STORIES=[
+{id:1,lv:"Kolay",t:"Minik Kedi",x:"Ali bir kedi gördü. Kedi çok küçüktü. Rengi sarıydı. Ali kediye süt verdi. Kedi sütü içti. Sonra Ali'nin yanına geldi. Ali kediyi sevdi. Kedi mutlu oldu. Ona Pamuk adını verdi."},
+{id:2,lv:"Kolay",t:"Yağmur",x:"Bugün yağmur yağıyor. Elif pencereden bakıyor. Bahçe ıslak. Çiçekler su içiyor. Elif annesine koştu. Botlarını giydi. Şemsiyesini aldı. Bahçeye çıktı. Su birikintisine atladı. Her yer şıp şıp oldu. Elif çok güldü."},
+{id:3,lv:"Kolay",t:"Okul Yolu",x:"Can her sabah okula yürür. Yolda bir fırın var. Fırından sıcak ekmek kokusu gelir. Sonra parkın önünden geçer. Parkta kuşlar öter. Okulun kapısında öğretmeni onu bekler. Can öğretmenine gülümser. Sınıfa girer ve çantasını asar."},
+{id:4,lv:"Orta",t:"Deniz Kenarında",x:"Yaz tatilinde ailemle denize gittik. Kumdan büyük bir kale yaptık. Kalenin etrafına deniz kabukları dizdik. Babam kaleye bir bayrak taktı. Sonra dalgalar geldi ve kalenin bir kısmını götürdü. Kardeşim önce üzüldü. Ben ona yarın daha büyüğünü yaparız dedim. Akşam güneş batarken deniz turuncu oldu."},
+{id:5,lv:"Orta",t:"Kayıp Top",x:"Emre ile Zeynep bahçede top oynuyordu. Emre topa çok sert vurdu. Top duvarın üstünden uçtu ve kayboldu. İkisi de duvarın arkasına baktı. Orada yaşlı bir amca bahçesini suluyordu. Amca topu onlara geri verdi. Çocuklar teşekkür etti. Ertesi gün amcaya bahçeden topladıkları çiçekleri götürdüler."},
+{id:6,lv:"Orta",t:"Robot Yapıyorum",x:"Babamla eski kutulardan bir robot yaptık. Gövdesi büyük bir karton kutuydu. Kollarını kâğıt havludan yaptık. Gözleri için iki şişe kapağı yapıştırdık. Robotumuzu maviye boyadık. Ona Tıkır adını verdim. Tıkır yürüyemiyor ama odamın köşesinde beni bekliyor. Bir gün gerçek bir robot yapmak istiyorum."},
+{id:7,lv:"Zor",t:"Karıncanın Kışı",x:"Sonbahar gelmişti. Küçük karınca bütün gün çalışıyor, yuvasına buğday taneleri taşıyordu. Ağustos böceği ise ağacın dalında şarkı söylüyordu. Karınca ona kış için hazırlık yapmasını söyledi. Ağustos böceği güldü ve daha çok zaman var dedi. Kış gelince her yer karla kaplandı. Ağustos böceği aç kaldı ve karıncanın kapısını çaldı. Karınca onu içeri aldı. O kış birlikte hem yemek yediler hem de şarkı söylediler."},
+{id:8,lv:"Zor",t:"Uzay Yolculuğu",x:"Defne gece yatağında gözlerini kapattı ve hayal kurmaya başladı. Kendini parlak bir roketin içinde buldu. Geri sayım başladı: üç, iki, bir! Roket gökyüzüne doğru yükseldi. Pencereden bakınca Dünya'nın mavi bir top gibi göründüğünü fark etti. Ay'a indiğinde yerdeki tozun gri ve yumuşak olduğunu gördü. Orada zıplamak çok kolaydı. Sabah annesi onu uyandırdığında Defne yolculuğunu heyecanla anlattı."},
+{id:9,lv:"Kolay",t:"İlk Basket",x:"Mert yeni bir top aldı. Top turuncuydu. Mert potaya baktı. Pota çok yüksekti. Topu attı ama sokamadı. Bir daha attı. Yine olmadı. Babası ona dizlerini bükmesini söyledi. Mert dizlerini büktü ve topu attı. Top potadan geçti. Mert sevinçle zıpladı."},
+{id:10,lv:"Kolay",t:"Kırmızı Balon",x:"Ece'nin kırmızı bir balonu vardı. Rüzgâr esti. Balon elinden kaçtı. Balon yükseldi, yükseldi. Ağacın dalına takıldı. Ece üzüldü. Abisi bir sandalye getirdi. Sandalyeye çıktı ve balonu aldı. Ece abisine sarıldı. Balonu bu kez sıkıca tuttu."},
+{id:11,lv:"Kolay",t:"Kahvaltı",x:"Pazar sabahı herkes erken kalktı. Annem çay demledi. Babam ekmek aldı. Ben masaya tabakları koydum. Masada peynir, zeytin ve domates vardı. Kardeşim yumurtasını kendisi kırdı. Hep birlikte kahvaltı yaptık. Sonra bulaşıkları birlikte yıkadık."},
+{id:12,lv:"Kolay",t:"Kaplumbağa",x:"Bizim bir kaplumbağamız var. Adı Tosba. Tosba çok yavaş yürür. Marul yemeyi çok sever. Kışın az hareket eder. Bahar gelince bahçede dolaşır. Bazen kabuğunun içine saklanır. Ben ona her gün su veririm. Tosba benim en sakin arkadaşım."},
+{id:13,lv:"Kolay",t:"Kar Tatili",x:"Sabah uyandım. Dışarısı bembeyazdı. Kar yağmıştı. Okullar tatil oldu. Kalın montumu giydim. Eldivenlerimi taktım. Arkadaşlarımla kardan adam yaptık. Burnuna havuç taktık. Gözlerine iki taş koyduk. Sonra kar topu oynadık. Eve dönünce annem sıcak süt verdi."},
+{id:14,lv:"Kolay",t:"Pazar Yeri",x:"Cumartesi günü dedemle pazara gittik. Pazarda çok insan vardı. Satıcılar bağırıyordu. Dedem bir kilo elma aldı. Ben de mandalina seçtim. Bir teyze bize maydanoz verdi. Dönüşte filelerimiz doluydu. Eve gelince meyveleri yıkadık ve yedik."},
+{id:15,lv:"Kolay",t:"Kayıp Silgi",x:"Zehra silgisini bulamadı. Çantasına baktı. Kalem kutusunu açtı. Sırasının altına eğildi. Silgi hiçbir yerde yoktu. Arkadaşı Kerem kendi silgisini ikiye böldü. Yarısını Zehra'ya verdi. Zehra çok sevindi. Teneffüste ona elmasından bir dilim verdi."},
+{id:16,lv:"Orta",t:"Basketbol Maçı",x:"Okulumuzun basketbol takımı bugün maç yaptı. Ben de takımdaydım. İlk yarıda çok heyecanlandım ve iki şut kaçırdım. Antrenörümüz devre arasında bana sakin olmamı söyledi. İkinci yarıda topu arkadaşıma pas verdim ve o sayı yaptı. Sonra ben de bir basket attım. Maçı az farkla kaybettik ama çok eğlendik. Antrenörümüz hepimizi tebrik etti."},
+{id:17,lv:"Orta",t:"Bilgisayar Dersi",x:"Bugün bilgisayar dersinde bir kedi karakterini hareket ettirmeyi öğrendik. Önce kediye on adım ilerlemesini söyledik. Sonra dönmesini ve miyavlamasını istedik. Kedim önce yanlış tarafa gitti. Komutları tekrar inceledim ve hatayı buldum. Bu kez kedi tam istediğim gibi yürüdü. Yanımdaki arkadaşım takılınca ona da yardım ettim. Öğretmenimiz bize gelecek hafta oyun yapacağımızı söyledi."},
+{id:18,lv:"Orta",t:"Ağaç Dikme Günü",x:"Sınıfça okulun bahçesine fidan diktik. Her öğrenci küçük bir çukur kazdı. Fidanı çukura yerleştirdik ve etrafını toprakla doldurduk. Sonra bol bol su verdik. Öğretmenimiz ağaçların bize temiz hava verdiğini anlattı. Ben fidanıma bir isim koydum, adı Umut oldu. Her teneffüste ona bakmaya gidiyorum. Büyüyünce gölgesinde kitap okumak istiyorum."},
+{id:19,lv:"Orta",t:"Kuşun Yuvası",x:"Balkonumuzdaki saksının içine bir serçe yuva yaptı. Annem saksıyı sulamamamızı söyledi. Birkaç gün sonra yuvada üç küçük yumurta gördük. Kardeşimle her sabah sessizce bakıyorduk. Bir sabah yumurtalardan minik yavrular çıktı. Ağızlarını kocaman açıp cik cik diye bağırıyorlardı. Anne serçe onlara böcek getiriyordu. Yavrular büyüyünce bir gün hepsi uçup gitti."},
+{id:20,lv:"Orta",t:"Bisiklet",x:"Doğum günümde bana mavi bir bisiklet hediye ettiler. İlk günlerde sürekli düştüm. Dizlerim biraz çizildi ama vazgeçmedim. Babam arkadan selemi tuttu ve yanımda koştu. Bir gün bırakmış, ben fark etmemişim bile. Kendi başıma parkın sonuna kadar gittim. Geri dönünce babam alkışlıyordu. Artık her akşam parkta bisiklet sürüyorum."},
+{id:21,lv:"Orta",t:"Müzeye Gezi",x:"Sınıfımızla birlikte müzeye gittik. Müzede çok eski kaplar, paralar ve heykeller vardı. Görevli abla bunların binlerce yıl önce yapıldığını anlattı. En çok eski bir savaşçının kalkanını beğendim. Kalkanın üzerinde kuş resimleri vardı. Müzede koşmak ve bağırmak yasaktı, hepimiz kurallara uyduk. Dönüşte otobüste gördüklerimizi konuştuk. Akşam aileme müzeyi uzun uzun anlattım."},
+{id:22,lv:"Orta",t:"Yeni Komşu",x:"Karşı daireye yeni bir aile taşındı. Aynı yaşta bir oğulları vardı, adı Yusuf. Yusuf ilk gün çok utangaçtı. Annem onlara kurabiye götürmemi istedi. Kapıyı Yusuf açtı. Ona bahçede top oynamak isteyip istemediğini sordum. Önce düşündü, sonra gülümsedi ve evet dedi. O günden beri her akşam birlikte oynuyoruz. Artık en yakın arkadaşım oldu."},
+{id:23,lv:"Orta",t:"Yüzme Dersi",x:"Bu yaz yüzme kursuna başladım. İlk gün suya girmekten korktum. Hocamız önce havuzun kenarında ayaklarımızı çırpmayı öğretti. Sonra yüzümüzü suya sokup baloncuk çıkardık. Birkaç gün sonra tahta ile yüzmeye başladım. Kursun son gününde tahta olmadan havuzun bir ucundan öbür ucuna yüzdüm. Annem ve babam beni izliyordu. Çok gururlandım."},
+{id:24,lv:"Zor",t:"Robot Yarışması",x:"Okulumuzda robot yarışması düzenlendi. Ben ve iki arkadaşım bir takım kurduk. Robotumuzun bir çizgiyi takip etmesi gerekiyordu. İlk denemede robot çizgiden çıktı ve duvara çarptı. Hepimiz hayal kırıklığına uğradık. Sonra oturup hatanın nerede olduğunu düşündük. Sensörü biraz aşağıya indirmemiz gerektiğini fark ettik. İkinci denemede robotumuz çizgiyi hiç kaçırmadan bitiş noktasına ulaştı. Birinci olamadık ama jüri bizi en iyi takım çalışması ödülüne layık gördü. Hatalardan çok şey öğrendiğimizi anladım."},
+{id:25,lv:"Zor",t:"Dedemin Bahçesi",x:"Dedemin köyde büyük bir bahçesi var. Yaz tatilinde oraya gittiğimde dedem bana domates, biber ve fasulye yetiştirmeyi öğretti. Sabahları erkenden kalkıp bitkileri suluyorduk. Dedem her bitkinin farklı miktarda suya ihtiyaç duyduğunu anlattı. Bir gün domateslerin yapraklarında küçük böcekler gördük. Dedem ilaç kullanmak yerine bahçeye uğur böcekleri bıraktı. Birkaç gün içinde zararlı böcekler kayboldu. Tatilin sonunda kendi yetiştirdiğim domatesleri topladım. Annem onlarla çok lezzetli bir salata yaptı."},
+{id:26,lv:"Zor",t:"Deniz Feneri",x:"Kıyıdaki yüksek kayalığın üzerinde eski bir deniz feneri vardı. Fenerin bekçisi Hasan Amca her akşam merdivenleri çıkıp ışığı yakardı. Bir gece fırtına çıktı. Dalgalar kayalıklara vuruyor, rüzgâr uğulduyordu. Hasan Amca uzakta küçük bir balıkçı teknesinin yolunu kaybettiğini gördü. Fenerin ışığını teknenin olduğu yöne çevirdi. Balıkçılar ışığı takip ederek güvenle limana ulaştılar. Ertesi sabah bütün köy Hasan Amca'ya teşekkür etmeye geldi. Hasan Amca ise sadece görevini yaptığını söyleyip gülümsedi."},
+{id:27,lv:"Zor",t:"Su Neden Önemli",x:"Dünyamızın büyük bölümü suyla kaplıdır, ama bu suyun çok azı içilebilir. Bu yüzden suyu dikkatli kullanmamız gerekir. Dişlerimizi fırçalarken musluğu kapatabiliriz. Duş alırken suyu boşa akıtmayabiliriz. Bitkilerimizi güneş batınca sularsak su daha az buharlaşır. Damlayan bir musluk bir günde kovalar dolusu su israf edebilir. Okulumuzda su tasarrufu için bir pano hazırladık. Herkes evinde yaptığı küçük bir değişikliği panoya yazdı. Küçük adımlar bir araya gelince büyük bir fark yaratır."},
+{id:28,lv:"Zor",t:"Kayıp Köpek",x:"Okuldan dönerken sokağın köşesinde titreyen küçük bir köpek gördüm. Boynunda bir tasma vardı ama yanında kimse yoktu. Tasmanın üzerinde bir telefon numarası yazıyordu. Eve gidip annemle birlikte o numarayı aradık. Telefonu ağlamaklı bir kız çocuğu açtı. Köpeğinin adı Fıstık'mış ve iki gündür kayıpmış. Yarım saat sonra kız ve babası kapımıza geldi. Fıstık sahibini görünce kuyruğunu sallayarak kucağına atladı. Kız bana teşekkür etmek için kendi çizdiği bir resmi hediye etti. O resmi odamın duvarına astım."},
+{id:29,lv:"Zor",t:"Gökkuşağı",x:"Yağmur dindikten sonra güneş bulutların arasından çıktı. Gökyüzünde rengârenk bir gökkuşağı belirdi. Öğretmenimiz gökkuşağının nasıl oluştuğunu anlattı. Güneş ışığı havadaki küçük su damlalarından geçerken renklerine ayrılırmış. Kırmızı, turuncu, sarı, yeşil, mavi ve mor renkler sırayla dizilirmiş. Ertesi gün sınıfta bir deney yaptık. Bir bardak suyu güneş alan pencerenin önüne koyduk. Masanın üzerine küçük bir gökkuşağı yansıdı. Hepimiz şaşkınlıkla baktık ve bilimin ne kadar eğlenceli olduğunu konuştuk."},
+{id:30,lv:"Zor",t:"Takım Kaptanı",x:"Antrenörümüz bu sezon beni takım kaptanı seçti. Önce çok sevindim, sonra biraz endişelendim. Kaptan olmak sadece iyi oynamak demek değilmiş. Antrenmanlara herkesten önce gelmem, arkadaşlarımı cesaretlendirmem gerekiyormuş. Bir maçta en iyi oyuncumuz sakatlandı ve herkesin morali bozuldu. Devre arasında arkadaşlarımı topladım ve birbirimize güvenirsek başarabileceğimizi söyledim. İkinci yarıda hep birlikte savunma yaptık ve maçı kazandık. Maçtan sonra antrenörüm omzuma dokundu. Gerçek bir kaptan gibi davrandığımı söyledi."}
+];
+{const O={Kolay:0,Orta:1,Zor:2};STORIES.sort((a,b)=>O[a.lv]-O[b.lv]||a.id-b.id)}
+const HECE=(()=>{const C="b c ç d f g h j k l m n p r s ş t v y z".split(" "),Vw="a e ı i o ö u ü".split(" ");
+ const open=C.flatMap(c=>Vw.map(v=>c+v));
+ const vc="ab ac aç ad af ag ah ak al am an ap ar as aş at av ay az eb ec eç ed ef eg eh ek el em en ep er es eş et ev ey ez ıl ım ın ır ış ız ib iç id if ik il im in ip ir is iş it iv iz ob oç od ok ol om on op or os oş ot oy oz öc öç öd öf ök öl öm ön ör öz uç ud uf uk ul um un up ur us uş ut uy uz üç ül üm ün üs üz".split(" ");
+ const cvc="bal bak bar baş bat bay bel ben ber bez bil bin bir biz bol boş boy boz buz bul cam can cep cik coş çal çam çan çay çek çık çil çim çok çöl çöp çöz dal dam dar del der dik dil diş diz dön düş düz fil fın gel gez gir giy göl gör göz gül gün güz hal han hep hız hol hoş kal kam kan kap kar kas kaş kat kaz kel kes kır kış kil kim kin kir koç kol kon kor koş koy kum kur kuş kut kuy kül küp lal leş lif mal mar mas mat mel mor muz nal nar ner nem not pam pas pat pek pil pul pür ral ren sal san sap sar sat ses sık sil sim sis sol son sor soy söz süt şal şan şap şek şiş şut tak tam tan tas taş tat tel ter tez tok top tor toz tuz tül tüm tüy var ver vur yal yan yap yar yaş yat yaz yel yem yer yık yol yön yüz zar zil zor".split(" ");
+ return [...new Set(open.concat(vc,cvc))]})();
+const KELIME="at ay ağaç ağız akşam anahtar ana anne arı araba armut aslan ayak ayva ayna baba bacak bahçe balık balon bardak bayrak bebek bilgisayar biber bisiklet bulut buz cadde cam ceket ceviz cep çamaşır çanta çatal çay çekiç çiçek çilek çocuk çorap çorba dağ dede defter deniz derslik dere dolap domates dondurma dut duvar ekmek elbise eldiven elma erik eşek fare fasulye fener fıstık fil fırça fırın gemi gece gelin gitar göl gömlek gözlük güneş gündüz halı hamur havuç hediye helikopter horoz ırmak ıspanak incir inek istasyon kale kalem kapı kaplumbağa kar karınca karpuz kartal kaşık kavun kayık kazak kedi kelebek kemer kiraz kitap koltuk kova koyun köpek köprü kulak kurabiye kuş kutu kuzu limon lokanta makas mandalina marul masa maymun merdiven mektup meyve mısır minder mum müze nar nane okul orman otobüs oyuncak öğretmen ördek örümcek pamuk pantolon park pasta patates pencere peynir pijama pire portakal pul radyo resim robot saat sabah sabun salata sandalye sepet simit sincap soğan sokak su süt şapka şeker şemsiye şeftali tabak tahta tarla tavşan tavuk taksi tencere top tren tuz uçak uçurtma un üzüm vazo vapur yağmur yaprak yastık yatak yaz yıldız yılan yol yoğurt yumurta zebra zeytin zürafa anlamak almak atlamak bakmak başlamak bilmek boyamak çalışmak çizmek dinlemek dönmek düşünmek gelmek gitmek gülmek içmek kazanmak koşmak okumak oynamak öğrenmek sevmek söylemek uyumak uçmak yazmak yemek yüzmek yürümek zıplamak acı ağır akıllı alçak beyaz büyük çalışkan derin dürüst eski geniş güzel hafif hızlı iyi kalın kırmızı kısa küçük mavi mutlu neşeli parlak pembe sarı sıcak sessiz siyah soğuk tatlı temiz turuncu uzun yavaş yeni yeşil yüksek arkadaş komşu kardeş teyze amca hala dayı doktor polis aşçı çiftçi itfaiyeci pilot şoför kaptan hemşire basketbol futbol voleybol oyun takım antrenör hakem maç gol pota sayı sevgi umut cesaret merak sabır yardım teşekkür".split(" ");
+const V="aeıioöuüâîûAEIİOÖUÜÂÎÛ";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let mem={name:"",runs:[],hece:[]};
+try{const s=localStorage.getItem("okumaUstasi.v1");if(s)mem=Object.assign(mem,JSON.parse(s))}catch(e){}
+const store=()=>{try{localStorage.setItem("okumaUstasi.v1",JSON.stringify(mem))}catch(e){}};
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayLabel=k=>{const [y,m,d]=k.split("-");return d+"."+m};
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+
+function syll(w){const p=[];for(let i=0;i<w.length;i++)if(V.includes(w[i]))p.push(i);if(p.length<2)return[w];const cut=[];
+ for(let k=1;k<p.length;k++){const gap=p[k]-p[k-1]-1;cut.push(gap<=0?p[k]:p[k]-1)}
+ const out=[];let s=0;for(const c of cut){out.push(w.slice(s,c));s=c}out.push(w.slice(s));return out}
+function render(text){return text.split(/(\s+)/).map(tok=>{if(/^\s+$/.test(tok))return " ";
+ const m=tok.match(/^([^\p{L}]*)([\p{L}']*)(.*)$/u);if(!m||!m[2])return esc(tok);
+ const parts=m[2].split("'");let i=0;const sy=parts.map(pt=>syll(pt).map(s=>`<span class="s${(i++)%2}">${esc(s)}</span>`).join("")).join("'");
+ return `<span class="w">${esc(m[1])}${sy}${esc(m[3])}</span>`}).join("")}
+const wc=t=>t.split(/\s+/).filter(w=>/\p{L}/u.test(w)).length;
+
+$("name").value=mem.name||"";$("name").oninput=e=>{mem.name=e.target.value;store()};
+document.querySelectorAll("#okuma nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#okuma nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ ["oku","hece","ilerleme"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==b.dataset.tab));if(b.dataset.tab==="ilerleme")progress()});
+
+let cur=STORIES[0],fs=26;
+try{fs=+localStorage.getItem("okumaUstasi.fs")||26}catch(e){}
+function pick(){ $("picker").innerHTML=STORIES.map(s=>{const best=Math.max(0,...mem.runs.filter(r=>r.story===s.id).map(r=>r.wpm));
+ return `<button data-id="${s.id}" class="${s.id===cur.id?"on":""}"><b>${esc(s.t)}</b><small>${s.lv} · ${wc(s.x)} kelime${best?" · rekor "+best:""}</small></button>`}).join("");
+ $("picker").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(running)return;cur=STORIES.find(s=>s.id==b.dataset.id);show()})}
+function show(){ $("sTitle").textContent=cur.t;$("sText").innerHTML=render(cur.x);$("page").style.setProperty("--fs",fs+"px");
+ $("wcount").textContent=wc(cur.x)+" kelime";$("res").classList.add("hide");$("clock").textContent="0:00";pick();tries()}
+$("colBtn").onclick=()=>{const on=$("sText").classList.toggle("col");$("colBtn").classList.toggle("on",on)};
+const setFs=d=>{fs=Math.max(18,Math.min(40,fs+d));$("page").style.setProperty("--fs",fs+"px");try{localStorage.setItem("okumaUstasi.fs",fs)}catch(e){}};
+$("smaller").onclick=()=>setFs(-2);$("bigger").onclick=()=>setFs(2);
+
+let running=false,t0=0,secs=0,tick=null,errs=0;
+$("go").onclick=()=>{if(!running){running=true;t0=performance.now();$("go").textContent="Bitti!";$("go").classList.add("stop");$("res").classList.add("hide");
+  tick=setInterval(()=>{$("clock").textContent=fmt((performance.now()-t0)/1000)},250)}
+ else{running=false;clearInterval(tick);secs=(performance.now()-t0)/1000;$("clock").textContent=fmt(secs);$("go").textContent="Tekrar başla";$("go").classList.remove("stop");
+  errs=0;$("eOut").textContent=0;$("rScore").classList.add("hide");$("save").disabled=false;$("res").classList.remove("hide")}};
+$("eMinus").onclick=()=>{errs=Math.max(0,errs-1);$("eOut").textContent=errs};
+$("ePlus").onclick=()=>{errs=Math.min(wc(cur.x),errs+1);$("eOut").textContent=errs};
+$("save").onclick=()=>{if(secs<3)return;const words=wc(cur.x);const wpm=Math.round((words-errs)/(secs/60));
+ const prev=mem.runs.filter(r=>r.story===cur.id);const best=Math.max(0,...prev.map(r=>r.wpm));const allBest=Math.max(0,...mem.runs.map(r=>r.wpm));
+ mem.runs.push({t:Date.now(),story:cur.id,wpm,words,errors:errs,secs:Math.round(secs)});store();
+ $("wpm").textContent=wpm;$("rScore").classList.remove("hide");$("save").disabled=true;
+ const n=mem.name?mem.name+", ":"";
+ $("cheer").textContent=!prev.length?`${n}ilk okuma tamam! Şimdi bir kez daha oku, rekorunu kır.`:wpm>allBest?`${n}tüm zamanların rekoru! Harika!`:wpm>best?`${n}bu hikâyede yeni rekor! ${wpm-best} kelime daha hızlı.`:`${n}güzel okudun. Bir daha deneyelim mi?`;
+ pick();tries()};
+function tries(){const r=mem.runs.filter(x=>x.story===cur.id).slice(-6);if(!r.length){$("tries").innerHTML="";return}
+ const mx=Math.max(...r.map(x=>x.wpm),1),bw=Math.max(...r.map(x=>x.wpm));
+ $("tries").innerHTML="<h3 style='margin:14px 0 4px'>Bu hikâyedeki okumaların</h3>"+r.map((x,i)=>`<div class="bar"><span>${i+1}. okuma</span><i class="${x.wpm===bw?"best":""}" style="width:${Math.max(4,x.wpm/mx*100)}%"></i><span>${x.wpm} k/dk</span></div>`).join("")}
+
+let mode="hece",hRun=false,hScore=0,hEnd=0,hT=null,last="";
+document.querySelectorAll("#okuma [data-mode]").forEach(b=>b.onclick=()=>{if(hRun)return;mode=b.dataset.mode;document.querySelectorAll("#okuma [data-mode]").forEach(x=>x.classList.toggle("on",x===b));
+ $("hCard").classList.toggle("word",mode==="kelime");next();hBest()});
+const bags={};function next(){const L=mode==="hece"?HECE:KELIME;let b=bags[mode];if(!b||!b.length){b=bags[mode]=L.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(b[b.length-1]===last)b.unshift(b.pop())}const w=b.pop();last=w;
+ $("hCard").innerHTML=mode==="kelime"?`<span class="col">${render(w)}</span>`:esc(w)}
+const hBest=()=>{const b=Math.max(0,...mem.hece.filter(h=>h.mode===mode).map(h=>h.score));$("hBest").textContent=b?"Rekor: "+b:""};
+function hStop(){hRun=false;clearInterval(hT);$("hOk").disabled=$("hSkip").disabled=true;$("hGo").textContent="Tekrar oyna";$("hGo").classList.remove("stop");$("hClock").textContent="0:00";
+ const b=Math.max(0,...mem.hece.filter(h=>h.mode===mode).map(h=>h.score));mem.hece.push({t:Date.now(),mode,score:hScore});store();
+ $("hRes").textContent=hScore>b&&b?`Yeni rekor: ${hScore}! Öncekinden ${hScore-b} fazla.`:`${hScore} ${mode==="hece"?"hece":"kelime"} okudun!`;hBest()}
+$("hGo").onclick=()=>{if(hRun){hStop();return}hRun=true;hScore=0;hEnd=performance.now()+60000;$("hRes").textContent="";$("hOk").disabled=$("hSkip").disabled=false;
+ $("hGo").textContent="Durdur";$("hGo").classList.add("stop");next();
+ hT=setInterval(()=>{const r=(hEnd-performance.now())/1000;if(r<=0)hStop();else $("hClock").textContent=fmt(Math.ceil(r))},200)};
+$("hOk").onclick=()=>{if(!hRun)return;hScore++;next()};$("hSkip").onclick=()=>{if(hRun)next()};
+
+function progress(){const R=mem.runs;
+ if(!R.length&&!mem.hece.length){$("sum").innerHTML="";$("days").innerHTML="<p class='empty'>Henüz kayıt yok. İlk hikâyeyi okuyunca burada görünecek.</p>";$("stories").innerHTML="";return}
+ const first=R[0]?.wpm||0,best=Math.max(0,...R.map(r=>r.wpm)),days=new Set(R.map(r=>dayKey(r.t)).concat(mem.hece.map(h=>dayKey(h.t)))).size;
+ $("sum").innerHTML=`<div><b>${best||"–"}</b><span>en iyi hız (k/dk)</span></div><div><b>${best&&first?"+"+(best-first):"–"}</b><span>ilk okumadan bu yana</span></div><div><b>${R.length}</b><span>okuma</span></div><div><b>${days}</b><span>çalışılan gün</span></div>`;
+ const by={};R.forEach(r=>{const k=dayKey(r.t);by[k]=Math.max(by[k]||0,r.wpm)});const ks=Object.keys(by).sort().slice(-14);const mx=Math.max(1,...ks.map(k=>by[k]));
+ $("days").innerHTML=ks.length?ks.map(k=>`<div class="bar"><span>${dayLabel(k)}</span><i class="${by[k]===best?"best":""}" style="width:${Math.max(4,by[k]/mx*100)}%"></i><span>${by[k]} k/dk</span></div>`).join(""):"<p class='empty'>Henüz hikâye okunmadı.</p>";
+ const st=STORIES.map(s=>({s,b:Math.max(0,...R.filter(r=>r.story===s.id).map(r=>r.wpm)),n:R.filter(r=>r.story===s.id).length})).filter(x=>x.n);
+ const m2=Math.max(1,...st.map(x=>x.b));
+ $("stories").innerHTML=st.map(x=>`<div class="bar" style="grid-template-columns:120px minmax(0,1fr) 56px"><span>${esc(x.s.t)}</span><i style="width:${Math.max(4,x.b/m2*100)}%"></i><span>${x.b} k/dk</span></div>`).join("")||"<p class='empty'>—</p>"}
+$("reset").onclick=()=>$("resetAsk").classList.remove("hide");$("resetNo").onclick=()=>$("resetAsk").classList.add("hide");
+$("resetYes").onclick=()=>{mem.runs=[];mem.hece=[];store();$("resetAsk").classList.add("hide");progress();pick();tries();hBest()};
+
+show();next();hBest();
+})();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {

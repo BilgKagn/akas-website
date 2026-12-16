@@ -1,4 +1,4 @@
-const CACHE = 'matik-v2';
+const CACHE = 'matik-v5';
 const FILES = [
   '/matik/',
   '/matik/index.html',
