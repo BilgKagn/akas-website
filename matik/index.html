@@ -401,6 +401,35 @@
 #okuma .wrap{padding:16px clamp(12px,3vw,24px) 24px}
 #okuma .who input,#okuma .step output,#okuma .wpm{font-family:'Baloo 2',sans-serif}
 
+#okuma nav button{flex:1 1 auto}
+#okuma .gtop{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+#okuma .stars{display:flex;gap:5px;flex:1}
+#okuma .stars i{flex:1 1 0;max-width:34px;height:12px;border-radius:6px;background:var(--line)}
+#okuma .stars i.on{background:var(--yel)}
+#okuma .gno{color:var(--mute);font-variant-numeric:tabular-nums}
+#okuma .ask{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px clamp(14px,4vw,30px)}
+#okuma .ask p{margin:0}
+#okuma .sent{font:400 clamp(24px,6.4vw,34px)/1.6 Andika,sans-serif}
+#okuma .sent mark{background:var(--yel);color:#1b2333;border-radius:6px;padding:0 3px}
+#okuma .story{font:400 clamp(19px,5vw,24px)/1.75 Andika,sans-serif;padding-bottom:12px!important;margin-bottom:12px!important;border-bottom:2px solid var(--line)}
+#okuma .ip{color:var(--mute);font-size:15px;margin:0 0 8px}
+#okuma .kws{display:flex;flex-wrap:wrap;gap:4px 6px}
+#okuma .kws .kw{font:700 clamp(20px,5.4vw,27px)/1.4 Andika,sans-serif;border:0;border-bottom:3px dotted var(--mute);border-radius:0;background:none;padding:2px 3px}
+#okuma .kws .kw.hit{background:var(--yel);color:#1b2333;border-radius:8px;border-bottom-color:transparent}
+#okuma #deYok{margin-top:14px}
+#okuma .opts{display:grid;gap:10px;margin-top:14px}
+#okuma .opts.two{grid-template-columns:1fr 1fr}
+#okuma .opts button{font:700 20px/1.35 Andika,sans-serif;min-height:56px;text-align:start}
+#okuma .opts.two button{text-align:center}
+#okuma .opts button.hit,#okuma #deYok.hit{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset}
+#okuma .opts button.miss{border-style:dashed;color:var(--mute)}
+#okuma .fb{min-height:30px;font-size:17px;margin:12px 0}
+#okuma .fb.ok{color:var(--green)}
+#okuma .fb.no{color:var(--coral)}
+#okuma .fb.no{color:#b5371f}
+#okuma .gend{text-align:center}
+#okuma .nx{width:100%}
+
 
   @media (prefers-reduced-motion: reduce) {
     .sun, .cloud, .star-deco, .fox-inline { animation: none !important; }
@@ -446,7 +475,7 @@
         <div class="lv-icon">📖</div>
         <div class="lv-info">
           <div class="lv-name">Okuma Ustası</div>
-          <div class="lv-desc">Hikâye oku, hece oyunu, ilerleme</div>
+          <div class="lv-desc">Hikâye, soru dedektifi, ek avı, hece</div>
         </div>
         <div class="lv-badge">Okuma</div>
       </div>
@@ -551,6 +580,8 @@
 </header>
 <nav role="tablist">
   <button role="tab" data-tab="oku" aria-selected="true">Hikâye oku</button>
+  <button role="tab" data-tab="dedektif" aria-selected="false">Soru dedektifi</button>
+  <button role="tab" data-tab="ek" aria-selected="false">Ek avı</button>
   <button role="tab" data-tab="hece" aria-selected="false">Hece oyunu</button>
   <button role="tab" data-tab="ilerleme" aria-selected="false">İlerlemem</button>
 </nav>
@@ -574,10 +605,40 @@
       <button id="eMinus" aria-label="Azalt">−</button><output id="eOut">0</output><button id="ePlus" aria-label="Artır">+</button>
       <button id="save" style="margin-left:auto;font-weight:800;background:var(--blue);color:#fff;border-color:var(--blue)">Kaydet</button>
     </div>
-    <div id="rScore" class="hide"><div class="wpm" id="wpm"></div><div class="note">doğru kelime / dakika</div><p class="cheer" id="cheer"></p></div>
+    <div id="rScore" class="hide"><div class="wpm" id="wpm"></div><div class="note" id="wpmNote"></div><p class="cheer" id="cheer"></p></div>
   </div>
   <div class="tries" id="tries"></div>
-  <p class="note">Aynı hikâyeyi 3–4 kez okuyun. Her okumada süre kısalır, çocuk ilerlediğini kendi gözüyle görür. Hikâyeler bu uygulama için yazıldı.</p>
+  <p class="note">Aynı hikâyeyi en fazla 2 kez okuyun. Hedef daha hızlı değil, daha az hatalı okumak. Hikâyeler bu uygulama için yazıldı.</p>
+</section>
+
+
+<section id="t-dedektif" class="hide">
+  <div class="tools"><button data-delv="0">Kolay</button><button data-delv="1">Orta</button><button data-delv="2">Zor</button></div>
+  <div id="dePlay">
+    <div class="gtop"><div class="stars" id="deSt" role="img"></div><span class="gno" id="deNo"></span></div>
+    <p class="ip" id="deIp"></p>
+    <div class="ask"><p class="story" id="deM"></p><div class="kws" id="deS"></div><button id="deYok">Ters kelime yok</button></div>
+    <div class="opts" id="deO"></div>
+    <p class="fb" id="deFb" aria-live="polite"></p>
+    <button class="big nx hide" id="deNx">Sonraki</button>
+  </div>
+  <div class="result gend hide" id="deEnd"><div class="wpm" id="deSay"></div><div class="note">ilk okuyuşta doğru</div><p class="cheer" id="deMsg"></p><button class="big" id="deYeni" style="margin-top:14px">Yeni tur</button></div>
+  <p class="note">Ters kelimeler: “değildir, yanlıştır, yaşanmamıştır, yer almaz” gibi. Bazı sorularda hiç yoktur. Süre yok, sesli okumak serbest.</p>
+</section>
+
+
+<section id="t-ek" class="hide">
+  <div class="tools"><button data-eklv="0">Kolay</button><button data-eklv="1">Orta</button><button data-eklv="2">Zor</button></div>
+  <div id="ekPlay">
+    <div class="gtop"><div class="stars" id="ekSt" role="img"></div><span class="gno" id="ekNo"></span></div>
+    <div class="ask"><p class="sent" id="ekC"></p></div>
+    <p class="cheer" id="ekQ" style="margin-top:14px"></p>
+    <div class="opts two" id="ekO"></div>
+    <p class="fb" id="ekFb" aria-live="polite"></p>
+    <button class="big nx hide" id="ekNx">Sonraki</button>
+  </div>
+  <div class="result gend hide" id="ekEnd"><div class="wpm" id="ekSay"></div><div class="note">ilk okuyuşta doğru</div><p class="cheer" id="ekMsg"></p><button class="big" id="ekYeni" style="margin-top:14px">Yeni tur</button></div>
+  <p class="note">Cümleyi önce sesli ve sonuna kadar okuyun, sonra seçin. Süre yok.</p>
 </section>
 
 
@@ -595,6 +656,9 @@
 
 
 <section id="t-ilerleme" class="hide">
+  <div class="sum" id="oSum"></div>
+  <h3>Soru dedektifi ve Ek avı: ilk okuyuşta doğru</h3><div class="tries" id="oDays"></div>
+  <h3>Hikâye okuma</h3>
   <div class="sum" id="sum"></div>
   <h3>Günlük en iyi okuma hızı</h3><div class="tries" id="days"></div>
   <h3>Hikâyelerdeki rekorlar</h3><div class="tries" id="stories"></div>
@@ -936,12 +1000,12 @@ const wc=t=>t.split(/\s+/).filter(w=>/\p{L}/u.test(w)).length;
 
 $("name").value=mem.name||"";$("name").oninput=e=>{mem.name=e.target.value;store()};
 document.querySelectorAll("#okuma nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#okuma nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
- ["oku","hece","ilerleme"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==b.dataset.tab));if(b.dataset.tab==="ilerleme")progress()});
+ ["oku","dedektif","ek","hece","ilerleme"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==b.dataset.tab));if(b.dataset.tab==="ilerleme")progress()});
 
 let cur=STORIES[0],fs=26;
 try{fs=+localStorage.getItem("okumaUstasi.fs")||26}catch(e){}
-function pick(){ $("picker").innerHTML=STORIES.map(s=>{const best=Math.max(0,...mem.runs.filter(r=>r.story===s.id).map(r=>r.wpm));
- return `<button data-id="${s.id}" class="${s.id===cur.id?"on":""}"><b>${esc(s.t)}</b><small>${s.lv} · ${wc(s.x)} kelime${best?" · rekor "+best:""}</small></button>`}).join("");
+function pick(){ $("picker").innerHTML=STORIES.map(s=>{const rs=mem.runs.filter(r=>r.story===s.id),best=Math.min(...rs.map(r=>r.errors||0));
+ return `<button data-id="${s.id}" class="${s.id===cur.id?"on":""}"><b>${esc(s.t)}</b><small>${s.lv} · ${wc(s.x)} kelime${rs.length?best?" · en az "+best+" yanlış":" · hatasız ✓":""}</small></button>`}).join("");
  $("picker").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(running)return;cur=STORIES.find(s=>s.id==b.dataset.id);show()})}
 function show(){ $("sTitle").textContent=cur.t;$("sText").innerHTML=render(cur.x);$("page").style.setProperty("--fs",fs+"px");
  $("wcount").textContent=wc(cur.x)+" kelime";$("res").classList.add("hide");$("clock").textContent="0:00";pick();tries()}
@@ -957,15 +1021,15 @@ $("go").onclick=()=>{if(!running){running=true;t0=performance.now();$("go").text
 $("eMinus").onclick=()=>{errs=Math.max(0,errs-1);$("eOut").textContent=errs};
 $("ePlus").onclick=()=>{errs=Math.min(wc(cur.x),errs+1);$("eOut").textContent=errs};
 $("save").onclick=()=>{if(secs<3)return;const words=wc(cur.x);const wpm=Math.round((words-errs)/(secs/60));
- const prev=mem.runs.filter(r=>r.story===cur.id);const best=Math.max(0,...prev.map(r=>r.wpm));const allBest=Math.max(0,...mem.runs.map(r=>r.wpm));
+ const prev=mem.runs.filter(r=>r.story===cur.id);const best=Math.min(...prev.map(r=>r.errors||0));
  mem.runs.push({t:Date.now(),story:cur.id,wpm,words,errors:errs,secs:Math.round(secs)});store();
- $("wpm").textContent=wpm;$("rScore").classList.remove("hide");$("save").disabled=true;
+ $("wpm").textContent=errs?errs+" yanlış":"Hatasız!";$("wpmNote").textContent=`${words} kelime · dakikada ${wpm} doğru kelime`;$("rScore").classList.remove("hide");$("save").disabled=true;
  const n=mem.name?mem.name+", ":"";
- $("cheer").textContent=!prev.length?`${n}ilk okuma tamam! Şimdi bir kez daha oku, rekorunu kır.`:wpm>allBest?`${n}tüm zamanların rekoru! Harika!`:wpm>best?`${n}bu hikâyede yeni rekor! ${wpm-best} kelime daha hızlı.`:`${n}güzel okudun. Bir daha deneyelim mi?`;
+ $("cheer").textContent=!errs?`${n}her kelimeyi sonuna kadar okudun!`:!prev.length?`${n}ilk okuma tamam. Yanlış kelimelere birlikte bakın.`:errs<best?`${n}öncekinden ${best-errs} yanlış daha az!`:`${n}güzel çalıştın. Acele etmeden okumak yeterli.`;
  pick();tries()};
 function tries(){const r=mem.runs.filter(x=>x.story===cur.id).slice(-6);if(!r.length){$("tries").innerHTML="";return}
- const mx=Math.max(...r.map(x=>x.wpm),1),bw=Math.max(...r.map(x=>x.wpm));
- $("tries").innerHTML="<h3 style='margin:14px 0 4px'>Bu hikâyedeki okumaların</h3>"+r.map((x,i)=>`<div class="bar"><span>${i+1}. okuma</span><i class="${x.wpm===bw?"best":""}" style="width:${Math.max(4,x.wpm/mx*100)}%"></i><span>${x.wpm} k/dk</span></div>`).join("")}
+ const bw=Math.min(...r.map(x=>x.errors||0));
+ $("tries").innerHTML="<h3 style='margin:14px 0 4px'>Bu hikâyedeki okumaların</h3>"+r.map((x,i)=>`<div class="bar" style="grid-template-columns:64px minmax(0,1fr) 72px"><span>${i+1}. okuma</span><i class="${(x.errors||0)===bw?"best":""}" style="width:${Math.max(4,(1-(x.errors||0)/x.words)*100)}%"></i><span>${x.errors?x.errors+" yanlış":"hatasız"}</span></div>`).join("")}
 
 let mode="hece",hRun=false,hScore=0,hEnd=0,hT=null,last="";
 document.querySelectorAll("#okuma [data-mode]").forEach(b=>b.onclick=()=>{if(hRun)return;mode=b.dataset.mode;document.querySelectorAll("#okuma [data-mode]").forEach(x=>x.classList.toggle("on",x===b));
@@ -981,7 +1045,7 @@ $("hGo").onclick=()=>{if(hRun){hStop();return}hRun=true;hScore=0;hEnd=performanc
  hT=setInterval(()=>{const r=(hEnd-performance.now())/1000;if(r<=0)hStop();else $("hClock").textContent=fmt(Math.ceil(r))},200)};
 $("hOk").onclick=()=>{if(!hRun)return;hScore++;next()};$("hSkip").onclick=()=>{if(hRun)next()};
 
-function progress(){const R=mem.runs;
+function progress(){oyunIlerleme();const R=mem.runs;
  if(!R.length&&!mem.hece.length){$("sum").innerHTML="";$("days").innerHTML="<p class='empty'>Henüz kayıt yok. İlk hikâyeyi okuyunca burada görünecek.</p>";$("stories").innerHTML="";return}
  const first=R[0]?.wpm||0,best=Math.max(0,...R.map(r=>r.wpm)),days=new Set(R.map(r=>dayKey(r.t)).concat(mem.hece.map(h=>dayKey(h.t)))).size;
  $("sum").innerHTML=`<div><b>${best||"–"}</b><span>en iyi hız (k/dk)</span></div><div><b>${best&&first?"+"+(best-first):"–"}</b><span>ilk okumadan bu yana</span></div><div><b>${R.length}</b><span>okuma</span></div><div><b>${days}</b><span>çalışılan gün</span></div>`;
@@ -991,7 +1055,357 @@ function progress(){const R=mem.runs;
  const m2=Math.max(1,...st.map(x=>x.b));
  $("stories").innerHTML=st.map(x=>`<div class="bar" style="grid-template-columns:120px minmax(0,1fr) 56px"><span>${esc(x.s.t)}</span><i style="width:${Math.max(4,x.b/m2*100)}%"></i><span>${x.b} k/dk</span></div>`).join("")||"<p class='empty'>—</p>"}
 $("reset").onclick=()=>$("resetAsk").classList.remove("hide");$("resetNo").onclick=()=>$("resetAsk").classList.add("hide");
-$("resetYes").onclick=()=>{mem.runs=[];mem.hece=[];store();$("resetAsk").classList.add("hide");progress();pick();tries();hBest()};
+$("resetYes").onclick=()=>{mem.runs=[];mem.hece=[];store();G.rounds=[];gStore();$("resetAsk").classList.add("hide");progress();pick();tries();hBest()};
+
+/* ── Ek avı + Soru dedektifi: içerik ── */
+const EK_B=`Kedi sütünü:iç
+Ece topu yakala:*
+Mert ödevini bitir:*
+Otobüs durakta dur:*
+Annem kapıyı kapat:*
+Babam arabayı yıka:*
+Kardeşim odasını topla:*
+Öğretmen tahtayı sil:*
+Dedem gazetesini oku:*
+Ayşe resmini boya:*
+Köpek kemiğini göm:*
+Kuş yuvasına dön:*
+Deniz bisikletine bin:*
+Kaleci topu tut:*
+Hakem maçı başlat:*
+Takım maçı kazan:*
+Kaan potaya şut at:*
+Oyuncu topu pasla:*
+Antrenör takımı topla:*
+Can vezirini kaybet:*
+Elif rakibini yen:*
+Rakip şahını koru:*
+Ali atını oynat:*
+Robot engeli aş:*
+Robot sağa dön:*
+Program hata ver:*
+Selin kodu düzelt:*
+Bilgisayar açıl:*
+Tablet şarj ol:*
+Zil çal:*
+Ders başla:*
+Sınav bit:*
+Yağmur yağ:*
+Güneş doğ:*
+Kar eri:*
+Rüzgâr es:*
+Bulutlar dağıl:*
+Çiçekler sol:*
+Ağaç meyve ver:*
+Yapraklar dökül:*
+Tren istasyona var:*
+Uçak havalan:*
+Gemi limandan ayrıl:*
+Vapur iskeleye yanaş:*
+Araba yolda kal:*
+Kamyon yükünü boşalt:*
+Şoför ışıkta bekle:*
+Polis yolu kapat:*
+İtfaiye yangını söndür:*
+Doktor hastaya bak:*
+Hemşire iğneyi yap:*
+Aşçı çorbayı karıştır:*
+Anneannem börek pişir:*
+Yemek yan:*
+Süt taş:*
+Ekmek kabar:*
+Buzdolabı bozul:*
+Bardak kırıl:*
+Musluk damla:*
+Işık sön:*
+Balon patla:*
+Uçurtma yüksel:*
+Top kaleye gir:*
+Top çizgiyi geç:*
+Salyangoz kabuğuna çekil:*
+Tavşan havucu kemir:*
+Kaplumbağa yarışı kazan:*
+Arı çiçeğe kon:*
+Karınca yükünü taşı:*
+Maymun ağaca tırman:*
+Balık oltaya takıl:*
+At çitin üstünden atla:*
+Koyunlar ağıla gir:*
+Tilki kümese yaklaş:*
+Bebek uyu:*
+Bebek ağla:*
+Zeynep mektubu yaz:*
+Arda mektubu aç:*
+Defne soruyu çöz:*
+Emir cevabı bul:*
+Bora sırrını sakla:*
+Naz sözünü tut:*
+Efe özür dile:*
+Mina şarkı söyle:*
+Kerem piyano çal:*
+Nehir dans et:ed
+Poyraz okula git:gid
+Asya yemeğini ye:yi
+Ablam filmi izle:*
+Abim saçını tara:*
+Amcam balık tut:*
+Teyzem kazak ör:*
+Dayım ağacı kes:*
+Komşumuz camı sil:*
+Babaannem masal anlat:*
+Berk anahtarını unut:*
+Derya çantasını hazırla:*
+Yusuf ayakkabısını bağla:*
+Duru elini yıka:*
+Toprak dişini fırçala:*
+Lina kitabını getir:*
+Atlas sırasını bekle:*
+Ela arkadaşını ara:*
+Umut arkadaşına yardım et:ed
+Melis hediyeyi beğen:*
+Çınar oyuncağını paylaş:*
+Irmak fidanı sula:*
+Doruk parka koş:*
+Ada denizde yüz:*
+Kuzenim kitabı geri ver:*
+Müze kapılarını aç:*
+Bakkal dükkânı kapat:*
+Postacı paketi bırak:*
+Çiftçi tarlayı sür:*
+Terzi elbiseyi dik:*
+Balıkçı ağını çek:*
+Sınıf müzeyi gez:*
+Arkadaşım bize gel:*
+Misafirler erken kalk:*
+Çocuklar saklambaç oyna:*
+Öğrenciler sıraya gir:*
+Kardeşim ışığı söndür:*
+Sincap cevizi sakla:*
+Horoz erken öt:*
+Pil bit:*
+Pasta masadan düş:*`.split("\n").map(l=>{let [a,s]=l.split(":");const i=a.lastIndexOf(" ");if(s==="iç")a+=" iç";const j=a.lastIndexOf(" ");return{p:a.slice(0,j+1),s:a.slice(j+1),y:s==="iç"||s==="*"?a.slice(j+1):s}});
+
+/* [cümle, soru, cevap(1 evet / 0 hayır), ipucu kelime] */
+const EK_Z=`Çantada hiç kalem yok.|Çantada kalem var mı?|0|yok
+Çantada bir sürü kalem var.|Çantada kalem var mı?|1|var
+Kapı kapalı değil.|Kapı açık mı?|1|değil
+Pencere açık değil.|Pencere kapalı mı?|1|değil
+Mert bugün hasta değil.|Mert hasta mı?|0|değil
+Ali'den başka kimse gelmedi.|Ali geldi mi?|1|başka
+Ali dışında herkes geldi.|Ali geldi mi?|0|dışında
+Ece okula geç kalmadı.|Ece zamanında geldi mi?|1|kalmadı
+Can ödevini unutmadı.|Can ödevini hatırladı mı?|1|unutmadı
+Can ödevini unuttu.|Can ödevini hatırladı mı?|0|unuttu
+Çorba tuzsuz olmuş.|Çorbada tuz var mı?|0|tuzsuz
+Çorba çok tuzlu olmuş.|Çorbada tuz var mı?|1|tuzlu
+Babam çayını şekersiz içer.|Babam çayına şeker atar mı?|0|şekersiz
+Dedem çayını şekerli içer.|Dedem çayına şeker atar mı?|1|şekerli
+Deniz kahvaltı etmeden çıktı.|Deniz kahvaltı etti mi?|0|etmeden
+Deniz kahvaltı edip çıktı.|Deniz kahvaltı etti mi?|1|edip
+Elif soruyu okumadan cevapladı.|Elif soruyu okudu mu?|0|okumadan
+Elif soruyu okuyunca cevapladı.|Elif soruyu okudu mu?|1|okuyunca
+Takımımız maçı kaybetmedi.|Takımımız yenildi mi?|0|kaybetmedi
+Kaan bu maçta hiç sayı atamadı.|Kaan sayı attı mı?|0|atamadı
+Kaan bu maçta çok sayı attı.|Kaan sayı attı mı?|1|attı
+Robot duvara çarpmadan durdu.|Robot duvara çarptı mı?|0|çarpmadan
+Robot duvara çarpınca durdu.|Robot duvara çarptı mı?|1|çarpınca
+Programda hiç hata kalmadı.|Program hatasız mı?|1|kalmadı
+Program hâlâ hatasız çalışmıyor.|Programda hata var mı?|1|çalışmıyor
+Selin vezirini kaybetmeden kazandı.|Selin vezirini kaybetti mi?|0|kaybetmeden
+Selin vezirini kaybetti ama kazandı.|Selin oyunu kazandı mı?|1|kazandı
+Bugün hava bulutsuz.|Gökyüzünde bulut var mı?|0|bulutsuz
+Bugün hava bulutlu.|Gökyüzünde bulut var mı?|1|bulutlu
+Yağmur yağmasaydı maç oynanacaktı.|Maç oynandı mı?|0|yağmasaydı
+Yağmur yağmasına rağmen maç oynandı.|Maç oynandı mı?|1|oynandı
+Naz yalnız gitmedi.|Naz'ın yanında biri var mıydı?|1|gitmedi
+Naz kimseye haber vermedi.|Naz haber verdi mi?|0|vermedi
+Bora yalan söylemedi.|Bora doğruyu mu söyledi?|1|söylemedi
+Efe arkadaşına kızmadı.|Efe arkadaşına kızdı mı?|0|kızmadı
+Bu kitap sıkıcı değil.|Kitap sıkıcı mı?|0|değil
+Bu kitap sıkıcı değil, çok eğlenceli.|Kitap eğlenceli mi?|1|eğlenceli
+Sınavda boş soru bırakmadım.|Bütün soruları cevapladım mı?|1|bırakmadım
+Sınavda iki soruyu boş bıraktım.|Bütün soruları cevapladım mı?|0|bıraktım
+Kedi sütü bitirmedi.|Kapta süt kaldı mı?|1|bitirmedi
+Kedi sütü bitirdi.|Kapta süt kaldı mı?|0|bitirdi
+Otobüse yetişemedik.|Otobüse bindik mi?|0|yetişemedik
+Otobüse son anda yetiştik.|Otobüse yetiştik mi?|1|yetiştik
+Işığı söndürmeyi unutma!|Işığı söndürmen isteniyor mu?|1|unutma
+Çimlere basma!|Çimlere basabilir misin?|0|basma
+Kapıyı açık bırakma!|Kapıyı kapatman isteniyor mu?|1|bırakma
+Burada top oynanmaz.|Burada top oynayabilir misin?|0|oynanmaz
+Burada top oynanır.|Burada top oynayabilir misin?|1|oynanır
+Ayı balı bulamadı.|Ayı balı buldu mu?|0|bulamadı
+Ayı balı kolayca buldu.|Ayı balı buldu mu?|1|buldu
+Derya filmi sonuna kadar izlemedi.|Derya filmin sonunu gördü mü?|0|izlemedi
+Derya filmi sonuna kadar izledi.|Derya filmin sonunu gördü mü?|1|izledi
+Bu yol çıkmaz sokak.|Bu yoldan öbür tarafa geçilir mi?|0|çıkmaz
+Su kaynamadı.|Su kaynadı mı?|0|kaynamadı
+Mina üşümedi.|Mina üşüdü mü?|0|üşümedi
+Mina çok üşüdü.|Mina üşüdü mü?|1|üşüdü
+Umut düşmedi ama sendeledi.|Umut düştü mü?|0|düşmedi
+Umut sendeledi ve düştü.|Umut düştü mü?|1|düştü
+Herkes gitti, yalnızca Ada kaldı.|Ada gitti mi?|0|kaldı
+Kimse gitmedi, herkes kaldı.|Giden oldu mu?|0|gitmedi`.split("\n").map(l=>{const a=l.split("|");return{c:a[0],q:a[1],a:+a[2],k:a[3]}});
+
+/* metin | doğrular | yanlışlar */
+const DP=`Ali markete gitti. Ekmek ve süt aldı. Eve dönerken yağmur yağdı.|Ali ekmek aldı.;Ali markete gitti.;Yağmur yağdı.|Ali parka gitti.;Ali peynir aldı.;Kar yağdı.
+Kaan satranç turnuvasına katıldı. İlk maçını kaybetti. Sonraki üç maçı kazandı ve madalya aldı.|Kaan madalya aldı.;Kaan ilk maçını kaybetti.;Kaan üç maç kazandı.|Kaan ilk maçını kazandı.;Kaan kupa aldı.;Kaan bütün maçları kaybetti.
+Elif sabah erken kalktı. Dişlerini fırçaladı. Kahvaltıda yumurta yedi ve okula yürüdü.|Elif yumurta yedi.;Elif erken kalktı.;Elif okula yürüdü.|Elif servise bindi.;Elif geç kalktı.;Elif kahvaltıda çorba içti.
+Basketbol maçında Deniz on sayı attı. Maçın sonunda bileği burkuldu. Takımı maçı iki sayı farkla kazandı.|Deniz on sayı attı.;Deniz'in bileği burkuldu.;Takım maçı kazandı.|Maç berabere bitti.;Deniz'in kolu kırıldı.;Deniz hiç sayı atmadı.
+Selin bir robot yaptı. Robot önce sola döndü, sonra duvara çarptı. Selin kodu düzeltti ve robot engeli aştı.|Robot duvara çarptı.;Selin kodu düzeltti.;Robot engeli aştı.|Robot önce sağa döndü.;Selin robotu attı.;Robotun pili bitti.
+Pazar günü dedemle balığa gittik. Dedem iki balık tuttu. Ben hiç balık tutamadım ama çok eğlendim.|Dedem iki balık tuttu.;Ben çok eğlendim.;Pazar günü balığa gittik.|Ben bir balık tuttum.;Cumartesi günü balığa gittik.;Dedem hiç balık tutmadı.
+Sınıfça müzeye gittik. Önce eski paraları, sonra kılıçları gördük. Dinozor bölümü kapalıydı.|Eski paraları gördük.;Kılıçları gördük.;Sınıfça müzeye gittik.|Dinozorları gördük.;Sınıfça sinemaya gittik.;Müze tamamen kapalıydı.
+Bora'nın doğum günüydü. Annesi çikolatalı pasta yaptı. Dört arkadaşı geldi. Balonlardan biri patladı.|Bir balon patladı.;Pastayı Bora'nın annesi yaptı.;Dört arkadaşı geldi.|Pasta çilekliydi.;Hiç arkadaşı gelmedi.;Pastayı babası yaptı.
+Karınca bir buğday tanesi buldu. Tane çok ağırdı. Arkadaşlarını çağırdı, taneyi birlikte yuvaya taşıdılar.|Karınca buğday tanesi buldu.;Karınca arkadaşlarını çağırdı.;Taneyi birlikte taşıdılar.|Karınca taneyi tek başına taşıdı.;Karınca pirinç buldu.;Tane çok hafifti.
+Ece bisikletle parka doğru yola çıktı. Yolda lastiği patladı. Bisikletini iterek eve döndü.|Ece'nin lastiği patladı.;Ece bisikletini itti.;Ece parka gitmek için yola çıktı.|Ece'nin freni bozuldu.;Ece eve otobüsle döndü.;Ece eve bisiklete binerek döndü.
+Anneannem bana kazak ördü. Kazak maviydi, üstünde beyaz bir yıldız vardı. Kolları biraz uzun oldu.|Kazak maviydi.;Kazakta beyaz bir yıldız vardı.;Kazağın kolları uzundu.|Kazak kırmızıydı.;Kazağın kolları kısaydı.;Kazakta bir kedi resmi vardı.
+Okulda elektrikler kesildi. Öğretmen perdeleri açtı. Çocuklar masal dinledi. Yarım saat sonra elektrik geldi.|Elektrikler kesildi.;Çocuklar masal dinledi.;Öğretmen perdeleri açtı.|Elektrik gün boyu gelmedi.;Öğretmen mum yaktı.;Çocuklar film izledi.
+Can at ile rakibinin vezirini aldı. Rakibi üzüldü ama oyunu bırakmadı. Oyun berabere bitti.|Can rakibinin vezirini aldı.;Oyun berabere bitti.;Rakibi üzüldü.|Can oyunu kazandı.;Rakibi oyunu bıraktı.;Can veziri kale ile aldı.
+Tavşan havuç tarlasına girdi. Çiftçi onu gördü ama kovalamadı. Ona bir havuç verdi.|Çiftçi tavşanı gördü.;Çiftçi tavşana havuç verdi.;Tavşan tarlaya girdi.|Çiftçi tavşanı kovaladı.;Tavşan lahana yedi.;Çiftçi tavşanı görmedi.
+Yaz tatilinde denize gittik. Kardeşim kumdan kale yaptı. Bir dalga kaleyi yıktı. Kardeşim yenisini yaptı.|Dalga kaleyi yıktı.;Kardeşim yeni bir kale yaptı.;Denize gittik.|Kaleyi bir köpek yıktı.;Kardeşim yeni kale yapmadı.;Kış tatilinde denize gittik.
+Mert kütüphaneden iki kitap aldı. Uzay kitabını bitirdi. Hayvanlar kitabını daha okumaya başlamadı.|Mert uzay kitabını bitirdi.;Mert iki kitap aldı.;Kitapları kütüphaneden aldı.|Mert hayvanlar kitabını bitirdi.;Mert üç kitap aldı.;Mert kitapları satın aldı.
+Köyde bir horoz vardı. Her sabah erkenden öterdi. Bir gün uyuyakaldı, bütün köy geç uyandı.|Horoz bir gün uyuyakaldı.;Bütün köy geç uyandı.;Horoz her sabah öterdi.|Horoz köyden kaçtı.;Köy o gün erken uyandı.;Horoz hiç ötmezdi.
+Zeynep yüzme kursuna başladı. İlk gün sudan korktu. Öğretmeni elini tuttu. Üçüncü gün tek başına yüzdü.|Zeynep ilk gün korktu.;Zeynep üçüncü gün tek başına yüzdü.;Öğretmeni elini tuttu.|Zeynep ilk gün tek başına yüzdü.;Zeynep kursu bıraktı.;Zeynep'in elini annesi tuttu.
+Babam çorba yaptı. Tuz yerine yanlışlıkla şeker koydu. Çorbayı içemedik, dışarıdan pide söyledik.|Babam çorbaya şeker koydu.;Pide söyledik.;Babam çorba yaptı.|Çorbayı içtik.;Babam çorbaya tuz koydu.;Dışarıdan pizza söyledik.
+Uçurtmamız ağaca takıldı. Amcam merdiven getirdi. Uçurtmayı aldı ama kuyruğu koptu.|Amcam merdiven getirdi.;Uçurtmanın kuyruğu koptu.;Uçurtma ağaca takıldı.|Uçurtma denize düştü.;Uçurtma hiç zarar görmedi.;Merdiveni babam getirdi.
+Naz yeni okuluna ilk kez gitti. Kimseyi tanımıyordu. Teneffüste Ada onu oyuna çağırdı. İkisi arkadaş oldu.|Ada, Naz'ı oyuna çağırdı.;Naz ile Ada arkadaş oldu.;Naz okula ilk kez gitti.|Naz herkesi tanıyordu.;Naz oyuna katılmak istemedi.;Ada, Naz'a küstü.
+Gece fırtına çıktı. Bahçedeki büyük ağaç devrildi. Evin camları kırılmadı. Sabah komşular ağacı kaldırdı.|Bahçedeki ağaç devrildi.;Ağacı komşular kaldırdı.;Gece fırtına çıktı.|Evin camları kırıldı.;Ağacı itfaiye kaldırdı.;Evin çatısı uçtu.
+Efe oyunda yenildi. Önce kızdı, sonra derin bir nefes aldı. Arkadaşının elini sıktı ve onu kutladı.|Efe oyunda yenildi.;Efe arkadaşını kutladı.;Efe derin bir nefes aldı.|Efe oyunu kazandı.;Efe arkadaşına vurdu.;Efe hiç kızmadı.
+Sincap kış için ceviz topladı. Cevizleri ağacın kovuğuna sakladı. Bir kısmının yerini unuttu. Baharda orada fidanlar çıktı.|Sincap ceviz topladı.;Baharda fidanlar çıktı.;Sincap bazı cevizlerin yerini unuttu.|Sincap kestane topladı.;Sincap cevizlerin hepsini buldu.;Sincap cevizleri dereye attı.
+Treni beklerken simit yedik. Tren on dakika geç geldi. Cam kenarına ben oturdum.|Tren geç geldi.;Simit yedik.;Cam kenarına ben oturdum.|Tren erken geldi.;Treni kaçırdık.;Cam kenarına kardeşim oturdu.
+Defne tohum ekti. Her gün suladı. Bir hafta sonra küçük bir filiz çıktı. Filiz daha çiçek açmadı.|Defne tohum ekti.;Küçük bir filiz çıktı.;Defne her gün suladı.|Bitki çiçek açtı.;Defne sulamayı unuttu.;Filiz ertesi gün çıktı.
+İtfaiye ağaçtaki kediyi kurtarmaya geldi. Merdiveni uzattılar. Kedi korktu ve kendisi aşağı atladı. Kediye bir şey olmadı.|Kedi aşağı atladı.;İtfaiye merdiveni uzattı.;Kedi korktu.|Kedinin ayağı kırıldı.;Kediyi itfaiyeci indirdi.;İtfaiye gelmedi.
+Öğretmen sınıfa bir soru sordu. Umut parmak kaldırdı ama yanlış cevap verdi. Öğretmen ona bir şans daha verdi. Umut bu kez doğru bildi.|Umut ikinci kez doğru bildi.;Umut parmak kaldırdı.;Umut ilk seferde yanlış cevap verdi.|Umut ilk seferde doğru bildi.;Öğretmen Umut'a kızdı.;Umut hiç parmak kaldırmadı.
+Ayşe ile Berk yarıştı. Berk hızlı başladı. Yolun sonunda yoruldu. Yarışı Ayşe kazandı.|Yarışı Ayşe kazandı.;Berk hızlı başladı.;Berk yoruldu.|Yarışı Berk kazandı.;Ayşe yarışı bıraktı.;Berk yavaş başladı.
+Dedemin eski bir saati var. Saat çalışmıyordu. Saatçi onu tamir etti. Dedem saati bana hediye etti.|Saatçi saati tamir etti.;Saat bana hediye edildi.;Saat eskiydi.|Saat tamir edilemedi.;Saati dedem tamir etti.;Dedem saati sattı.
+Kampta çadırımızı kurduk. Akşam ateş yaktık. Gece bir baykuş sesi duyduk. Kimse korkmadı.|Baykuş sesi duyduk.;Ateş yaktık.;Çadır kurduk.|Kurt sesi duyduk.;Herkes çok korktu.;Otelde kaldık.
+Poyraz kar topu yaptı. Kar topunu ağaca attı. Daldaki karlar kendi başına düştü. Hepimiz güldük.|Poyraz kar topunu ağaca attı.;Karlar Poyraz'ın başına düştü.;Hepimiz güldük.|Poyraz kar topunu cama attı.;Cam kırıldı.;Poyraz ağladı.
+Lina piyano çalmayı öğreniyor. Konserde bir yerde takıldı. Durmadı, devam etti. Herkes onu alkışladı.|Lina konserde takıldı.;Herkes Lina'yı alkışladı.;Lina çalmaya devam etti.|Lina konseri yarıda bıraktı.;Lina keman çaldı.;Kimse alkışlamadı.
+Köpeğimiz Karamel dün kayboldu. Bütün mahalleyi aradık. Karamel'i bakkalın önünde uyurken bulduk.|Karamel bulundu.;Karamel bakkalın önündeydi.;Bütün mahalleyi aradık.|Karamel hâlâ kayıp.;Karamel parkta bulundu.;Karamel'i bakkal eve getirdi.
+Arda kumbarasını açtı. İçinden yirmi lira çıktı. On lirayla kitap aldı. Kalanını kumbaraya geri koydu.|Arda kitap aldı.;Kumbarada yirmi lira vardı.;Arda kalan parayı kumbaraya koydu.|Arda paranın hepsini harcadı.;Arda oyuncak aldı.;Kumbara boştu.
+Maçtan önce yağmur başladı. Hakem maçı bir saat erteledi. Yağmur dindi ve maç oynandı.|Maç ertelendi.;Maç oynandı.;Yağmur dindi.|Maç iptal edildi.;Maç tam zamanında başladı.;Yağmur hiç dinmedi.
+Mina kardeşine masal okudu. Kardeşi masal bitmeden uyudu. Mina ışığı söndürdü ve sessizce çıktı.|Mina masal okudu.;Kardeşi masal bitmeden uyudu.;Mina ışığı söndürdü.|Kardeşi masalın sonunu dinledi.;Mina ışığı açık bıraktı.;Masalı anneleri okudu.
+Emir bir oyun programladı. Oyundaki tilki zıplayamıyordu. Emir hatayı buldu. Artık tilki çok yükseğe zıplıyor.|Emir hatayı buldu.;Tilki artık zıplıyor.;Emir bir oyun programladı.|Tilki hâlâ zıplayamıyor.;Emir hatayı bulamadı.;Oyunda bir ayı vardı.
+Sınıfımıza bir akvaryum geldi. İçinde üç turuncu balık var. Yemlerini sırayla veriyoruz. Dün yem verme sırası Duru'daydı.|Akvaryumda üç balık var.;Balıklar turuncu.;Dün sıra Duru'daydı.|Balıklar mavi.;Yemi hep öğretmen veriyor.;Akvaryumda beş balık var.
+Çınar kapıyı açtı. Dışarıda kimse yoktu. Yerde bir paket duruyordu. Paketin üstünde Çınar'ın adı yazıyordu.|Yerde bir paket vardı.;Pakette Çınar'ın adı yazıyordu.;Çınar kapıyı açtı.|Kapıda postacı bekliyordu.;Pakette ablasının adı yazıyordu.;Yerde bir çiçek vardı.
+Teyzem bize geldi. Bana bir yapboz getirdi. Yapbozu birlikte yaptık ama bir parçası eksik çıktı.|Teyzem yapboz getirdi.;Yapbozun bir parçası eksikti.;Yapbozu birlikte yaptık.|Yapboz tamdı.;Teyzem kitap getirdi.;Yapbozu tek başıma yaptım.
+Asya otobüste yaşlı bir teyzeye yer verdi. Teyze teşekkür etti. Asya iki durak sonra indi.|Asya yer verdi.;Teyze teşekkür etti.;Asya iki durak sonra indi.|Asya yerinden kalkmadı.;Asya hemen indi.;Teyze oturmak istemedi.
+Çiftçi Hasan Amca domates ve biber yetiştirdi. Biberler iyi büyüdü. Domatesleri dolu vurdu.|Biberler iyi büyüdü.;Domatesleri dolu vurdu.;Hasan Amca biber yetiştirdi.|Domatesler iyi büyüdü.;Biberleri dolu vurdu.;Hasan Amca karpuz yetiştirdi.
+Yusuf takıma yeni girdi. İlk maçta yedek kaldı. İkinci maçta oyuna girdi ve bir basket attı.|Yusuf ikinci maçta basket attı.;Yusuf ilk maçta yedek kaldı.;Yusuf takıma yeni girdi.|Yusuf ilk maçta basket attı.;Yusuf takımdan ayrıldı.;Yusuf hiç oynamadı.
+Bir arkadaşı Toprak'la dalga geçti. Toprak ona vurmadı. "Dur, bu hoşuma gitmiyor." dedi ve öğretmenine anlattı.|Toprak öğretmenine anlattı.;Toprak "Dur" dedi.;Bir arkadaşı onunla dalga geçti.|Toprak arkadaşına vurdu.;Toprak kimseye anlatmadı.;Toprak ağlayarak eve gitti.
+Müzik dersinde arkadaşlarım flüt çaldı. Benim flütüm evde kalmıştı. Öğretmen bana davul verdi. Davulu çok sevdim.|Ben davul çaldım.;Flütüm evde kalmıştı.;Davulu sevdim.|Ben flüt çaldım.;Öğretmen bana gitar verdi.;Davulu hiç sevmedim.
+Uzay gemisi Ay'a indi. Astronot dışarı çıktı ve taş topladı. Bayrak dikmedi. İki saat sonra gemiye döndü.|Astronot taş topladı.;Gemi Ay'a indi.;Astronot gemiye döndü.|Astronot bayrak dikti.;Gemi Mars'a indi.;Astronot gemiden hiç çıkmadı.
+Ela limonata sattı. İlk saatte kimse gelmedi. Öğleden sonra hava ısındı ve limonatanın hepsi bitti.|Limonatanın hepsi bitti.;İlk saatte kimse gelmedi.;Öğleden sonra hava ısındı.|İlk saatte çok kişi geldi.;Limonata elinde kaldı.;Ela dondurma sattı.`.split("\n").map(l=>{const a=l.split("|");return{m:a[0],d:a[1].split(";"),y:a[2].split(";")}});
+
+/* soru kalıbı: [ters, düz] – ters kelime hep son kelimedir */
+const DK=[["Aşağıdakilerden hangisi yaşanmamıştır?","Aşağıdakilerden hangisi yaşanmıştır?"],
+["Metne göre hangisi yanlıştır?","Metne göre hangisi doğrudur?"],
+["Metne göre hangisi doğru değildir?","Metne göre hangisi doğrudur?"],
+["Metinde hangisi anlatılmamıştır?","Metinde hangisi anlatılmıştır?"]];
+const DKZ=[["Aşağıdakilerden hangisinin yaşandığı söylenemez?","Aşağıdakilerden hangisinin yaşandığı söylenebilir?"],
+["Verilen metne göre aşağıdaki cümlelerden hangisine ulaşılamaz?","Verilen metne göre aşağıdaki cümlelerden hangisine ulaşılabilir?"],
+["Aşağıdakilerden hangisi metinde anlatılanlardan biri değildir?","Aşağıdakilerden hangisi metinde anlatılanlardan biridir?"],
+["Metni dikkatle okuyan biri aşağıdakilerden hangisini söyleyemez?","Metni dikkatle okuyan biri aşağıdakilerden hangisini söyleyebilir?"]].concat(DK);
+
+/* ad | "-dır"lı hâli | kelimeler | birlikte sorulmayacak gruplar */
+const DC=`meyve|meyvedir|elma,armut,kiraz,çilek,muz,karpuz,üzüm,kayısı,şeftali,portakal|
+sebze|sebzedir|havuç,ıspanak,patlıcan,lahana,pırasa,kabak,brokoli,marul|
+hayvan|hayvandır|kedi,köpek,zürafa,tavşan,kaplumbağa,koyun,aslan,sincap,tilki,kirpi|kuş,satranç taşı
+taşıt|taşıttır|otobüs,tren,uçak,gemi,bisiklet,kamyon,vapur,traktör,metro|
+renk|renktir|kırmızı,mavi,yeşil,sarı,mor,beyaz,siyah,pembe|
+haftanın günü|haftanın günüdür|pazartesi,salı,çarşamba,perşembe,cuma,cumartesi|
+ay adı|ay adıdır|şubat,mart,nisan,mayıs,haziran,temmuz,ağustos,eylül,kasım|
+meslek|meslektir|doktor,öğretmen,aşçı,pilot,terzi,itfaiyeci,marangoz,çiftçi,hemşire|
+spor dalı|spor dalıdır|basketbol,futbol,voleybol,yüzme,tenis,güreş,okçuluk,judo|satranç taşı
+satranç taşı|satranç taşıdır|şah,vezir,kale,fil,at,piyon|
+müzik aleti|müzik aletidir|gitar,piyano,keman,davul,flüt,bağlama,zurna|
+okul eşyası|okul eşyasıdır|kalem,silgi,defter,cetvel,kalemtıraş,tahta|müzik aleti,satranç taşı,giysi,mutfak eşyası,geometrik şekil,spor dalı,meslek
+giysi|giysidir|gömlek,pantolon,kazak,ceket,etek,elbise,mont|
+mutfak eşyası|mutfak eşyasıdır|tencere,tabak,kaşık,çatal,bardak,tava,çaydanlık|
+mevsim|mevsimdir|ilkbahar,yaz,sonbahar,kış|ay adı
+geometrik şekil|geometrik şekildir|üçgen,kare,daire,dikdörtgen|
+içecek|içecektir|süt,ayran,çay,limonata,kahve,boza|meyve
+kuş|kuştur|kartal,serçe,papağan,güvercin,leylek,martı,kanarya|
+şehir|şehirdir|Mersin,Ankara,İzmir,Adana,Konya,Bursa,Trabzon,Antalya|
+ülke|ülkedir|Türkiye,Almanya,Fransa,İtalya,Japonya,Kanada,Brezilya|`.split("\n").map(l=>{const a=l.split("|");return{n:a[0],d:a[1],w:a[2].split(","),x:a[3]?a[3].split(","):[]}});
+/* ── Ek avı + Soru dedektifi: oyun ── */
+let G={bag:{},form:{},rounds:[],lv:{ek:0,de:0}};
+try{const s=localStorage.getItem("okumaUstasi.oyun.v1");if(s)G=Object.assign(G,JSON.parse(s))}catch(e){}
+const gStore=()=>{try{localStorage.setItem("okumaUstasi.oyun.v1",JSON.stringify(G))}catch(e){}};
+const ri=n=>Math.floor(Math.random()*n);
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* Deste: hepsi bir kez gelmeden hiçbiri tekrar gelmez; uygulama kapanınca da unutmaz. */
+function draw(key,n){let d=G.bag[key];if(!d||!d.q)d=G.bag[key]={q:[],l:[]};d.q=d.q.filter(i=>i<n);
+ if(!d.q.length){const keep=Math.floor(n/4),old=d.l.slice(-keep),all=mix([...Array(n).keys()]);d.q=all.filter(i=>old.includes(i)).concat(all.filter(i=>!old.includes(i)))}
+ const i=d.q.pop();d.l.push(i);d.l=d.l.slice(-Math.floor(n/4));return i}
+
+/* Türkçe çekim: olumlu ve olumsuz hâl, olumsuzluk eki ayrı */
+const SES="aeıioöuü",lastV=s=>[...s].reverse().find(c=>SES.includes(c));
+const I4=v=>({a:"ı",ı:"ı",e:"i",i:"i",o:"u",u:"u",ö:"ü",ü:"ü"})[v],A2=v=>"aıou".includes(v)?"a":"e";
+const ZAMAN=["di","yor","mis","ecek","mistir"];
+function cek(b,z,neg){const s=b.s,v=lastV(s),a=A2(v),i=I4(v),ni=I4(a),endV=SES.includes(s.slice(-1));
+ if(neg)return z==="di"?[s,"m"+a,"d"+ni]:z==="yor"?[s,"m"+i,"yor"]:z==="mis"?[s,"m"+a,"m"+ni+"ş"]:z==="mistir"?[s,"m"+a,"m"+ni+"şt"+ni+"r"]:[s,"m"+a,"y"+a+"c"+a+"k"];
+ if(z==="di")return[s+("fstkçşhp".includes(s.slice(-1))?"t":"d")+i,"",""];
+ if(z==="mis")return[s+"m"+i+"ş","",""];if(z==="mistir")return[s+"m"+i+"şt"+i+"r","",""];
+ if(z==="yor"){if(b.y==="yi")return["yiyor","",""];if(endV){const k=s.slice(0,-1);return[k+I4(lastV(k)||v)+"yor","",""]}return[b.y+i+"yor","",""]}
+ if(b.y==="yi")return["yiyecek","",""];return[b.y+(endV?"y":"")+a+"c"+a+"k","",""]}
+const SORU={di:["Bu oldu mu?","Oldu","Olmadı"],mis:["Bu olmuş mu?","Olmuş","Olmamış"],mistir:["Bu olay yaşanmış mı?","Yaşanmış","Yaşanmamış"],yor:["Bu oluyor mu?","Oluyor","Olmuyor"],ecek:["Bu olacak mı?","Olacak","Olmayacak"]};
+let sonEk=[];
+function ekSoru(){const lv=G.lv.ek;
+ if(lv===2){const z=EK_Z[draw("ekz",EK_Z.length)];return{p:z.c,html:esc(z.c).replace(esc(z.k),`<mark>${esc(z.k)}</mark>`),q:z.q,o:["Evet","Hayır"],a:z.a?0:1,iyi:`Anahtar kelime: ${z.k}`,kotu:"Cümleyi bir daha, sonuna kadar oku."}}
+ const bi=draw("ek"+lv,EK_B.length),b=EK_B[bi],zs=lv?["mis","ecek","mistir"]:["di","yor"];
+ let all=[];zs.forEach(z=>[0,1].forEach(n=>all.push(z+n)));const fk=lv+":"+bi;let used=G.form[fk]||[];let left=all.filter(x=>!used.includes(x));if(!left.length){used=[];left=all}
+ const son=sonEk.slice(-3);if(son.length===3&&son.every(x=>x===son[0])){const f=left.filter(x=>+x.slice(-1)!==son[0]);left=f.length?f:all.filter(x=>+x.slice(-1)!==son[0])}
+ const f=left[ri(left.length)];G.form[fk]=used.concat(f);const z=f.slice(0,-1),n=+f.slice(-1);sonEk.push(n);
+ const [h,e,t]=cek(b,z,n),S=SORU[z];
+ return{p:b.p+h+e+t+".",html:esc(b.p+h)+(e?`<mark>${e}</mark>`:"")+t+".",q:S[0],o:[S[1],S[2]],a:n,iyi:n?`Anlamı değiştiren ek: -${e}`:"Burada olumsuzluk eki yok.",kotu:"Son kelimeyi bir daha, sonuna kadar oku."}}
+
+const EKI={10:"'dur",11:"'dir",12:"'dir",13:"'tür",14:"'tür",15:"'tir",16:"'dır",17:"'dir",18:"'dir"},DEN={20:"'den",30:"'dan",40:"'tan",50:"'den",60:"'tan",70:"'ten",80:"'den"};
+const sec=(a,n)=>mix(a).slice(0,n);
+function kur(m,q,ters,iyi,kotu,acik){/* iyi: cevap, kotu: diğerleri */const o=mix([iyi,...kotu].map(String));return{m,w:q.split(" "),t:ters?q.split(" ").length-1:-1,o,a:o.indexOf(String(iyi)),acik}}
+const ters=k=>{const h=G.son=G.son||[];let t=Math.random()<.6;const s=h.slice(-2);if(s.length===2&&s[0]===s[1])t=!s[0];h.push(t);G.son=h.slice(-4);return t};
+function dKat(n){const c=DC[draw("kat",DC.length)],t=ters();const dis=DC.filter(x=>x!==c&&!c.x.includes(x.n)&&!x.x.includes(c.n)).flatMap(x=>x.w).filter(w=>!c.w.includes(w));
+ const bas=["Aşağıdakilerden hangisi","Bunlardan hangisi","Hangisi"][ri(3)];
+ return t?kur("",`${bas} ${c.n} değildir?`,1,sec(dis,1)[0],sec(c.w,n-1),`Diğerleri: ${c.n}.`):kur("",`${bas} ${c.d}?`,0,sec(c.w,1)[0],sec(dis,n-1),`Yalnızca bu: ${c.n}.`)}
+function dSayi(n){const k=draw("sayi",4),t=ters();let iyi,kotu;
+ if(k===0){const s=[2,3,4,5,10][ri(5)],b=1+ri(12),D=i=>b+s*i,ic=[4,5,6,7].map(D),dis=[4,5,6].map(i=>D(i)+1+ri(s-1));const m=`Sayılar ${s}'${{2:"şer",3:"er",4:"er",5:"er",10:"ar"}[s]} artıyor: ${[0,1,2,3].map(D).join(", ")} …`;
+  return t?kur(m,"Hangi sayı bu dizide yer almaz?",1,sec(dis,1)[0],sec(ic,n-1),"Diğerleri sırayla devam ediyor."):kur(m,"Hangi sayı bu dizide yer alır?",0,sec(ic,1)[0],sec(dis,n-1),"Dizi bu sayıyla devam ediyor.")}
+ if(k===1){const e=ri(2),ad=e?"tek":"çift",S=(p,c)=>sec([...Array(40).keys()].map(i=>i*2+10+p),c);
+  return t?kur("",`Hangisi ${ad} sayı değildir?`,1,S(1-e,1)[0],S(e,n-1),`Diğerleri ${ad} sayı.`):kur("",`Hangisi ${ad} sayıdır?`,0,S(e,1)[0],S(1-e,n-1),`Yalnızca bu ${ad} sayı.`)}
+ if(k===2){const N=[20,30,40,50,60,70,80][ri(7)],ust=[...Array(18).keys()].map(i=>N+1+i),alt=ust.map((_,i)=>N-1-i),bb=ri(2),ad=bb?"büyük":"küçük",A=bb?ust:alt,B=bb?alt:ust;
+  return t?kur("",`Hangi sayı ${N}${DEN[N]} ${ad} değildir?`,1,sec(B,1)[0],sec(A,n-1),`Diğerleri ${N}${DEN[N]} ${ad}.`):kur("",`Hangi sayı ${N}${DEN[N]} ${bb?"büyüktür":"küçüktür"}?`,0,sec(A,1)[0],sec(B,n-1),`Yalnızca bu ${N}${DEN[N]} ${ad}.`)}
+ const N=10+ri(9),is=x=>{const a=2+ri(x-3);return a+" + "+(x-a)},uniq=(f,c)=>{const s=new Set;while(s.size<c)s.add(f());return[...s]},yan=()=>is(N+[-2,-1,1,2][ri(4)]);
+ return t?kur("",`Hangi işlemin sonucu ${N} değildir?`,1,yan(),uniq(()=>is(N),n-1),`Diğerlerinin sonucu ${N}.`):kur("",`Hangi işlemin sonucu ${N}${EKI[N]}?`,0,is(N),uniq(yan,n-1),`Yalnızca bunun sonucu ${N}.`)}
+function dMetin(n,zor){const p=DP[draw("metin",DP.length)],t=ters(),L=zor?DKZ:DK,k=L[ri(L.length)][t?0:1];
+ return t?kur(p.m,k,1,sec(p.y,1)[0],sec(p.d,n-1),"Diğerleri metinde var, bu yok."):kur(p.m,k,0,sec(p.d,1)[0],sec(p.y,n-1),"Metinde yalnızca bu var.")}
+function deSoru(i){const lv=G.lv.de;if(lv===2)return dMetin(4,1);if(lv===1)return i<2?dKat(4):i===2?dSayi(4):dMetin(3);return i===7?dMetin(3):i%3===2?dSayi(3):dKat(3)}
+
+const TUR={ek:10,de:8},R={};
+function tur(g){R[g]={i:0,ok:0,first:true};soru(g)}
+function yildiz(g){const r=R[g];$(g+"St").innerHTML=Array.from({length:TUR[g]},(_,i)=>`<i class="${i<r.ok?"on":""}"></i>`).join("");$(g+"St").setAttribute("aria-label",r.ok+" yıldız");$(g+"No").textContent=`${Math.min(r.i+1,TUR[g])} / ${TUR[g]}`}
+function soru(g){const r=R[g];r.first=true;r.done=false;r.q=g==="ek"?ekSoru():deSoru(r.i);gStore();$(g+"Fb").textContent="";$(g+"Fb").className="fb";$(g+"Nx").classList.add("hide");$(g+"End").classList.add("hide");$(g+"Play").classList.remove("hide");yildiz(g);
+ const q=r.q;
+ if(g==="ek"){$("ekC").textContent=q.p;$("ekQ").textContent=q.q;siklar(g);return}
+ r.found=false;$("deM").textContent=q.m;$("deM").classList.toggle("hide",!q.m);$("deO").innerHTML="";$("deYok").className="";$("deYok").classList.remove("hide");$("deIp").textContent="1. Soruyu tersine çeviren kelimeye dokun.";
+ $("deS").innerHTML="";q.w.forEach((w,i)=>{const b=document.createElement("button");b.className="kw";b.textContent=w;b.onclick=()=>yakala(i,b);$("deS").append(b)})}
+function yanlis(g,m){const r=R[g];r.first=false;$(g+"Fb").textContent=m;$(g+"Fb").className="fb no"}
+function yakala(i,b){const r=R.de;if(r.found)return;if(i!==r.q.t){yanlis("de",i<0?"Bir daha bak. Son kelimeyi sonuna kadar oku.":r.q.t<0?"Bu kelime soruyu tersine çevirmiyor.":"Bu değil. Kelimelerin sonuna dikkat et.");return}
+ r.found=true;b.classList.add("hit");$("deFb").className="fb ok";$("deFb").textContent=i<0?"Doğru, ters kelime yok.":"Yakaladın!";$("deIp").textContent="2. Şimdi cevabı bul.";if(i>=0)$("deYok").classList.add("hide");siklar("de")}
+$("deYok").onclick=()=>yakala(-1,$("deYok"));
+function siklar(g){const r=R[g];$(g+"O").innerHTML="";r.q.o.forEach((o,i)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{if(r.done)return;
+ if(i!==r.q.a){b.classList.add("miss");yanlis(g,g==="ek"?r.q.kotu:r.q.t<0?"Soruyu bir daha oku. Ne istiyor?":`Soruyu bir daha oku: “${r.q.w[r.q.t]}”`);return}
+ r.done=true;b.classList.add("hit");if(r.first)r.ok++;yildiz(g);$(g+"Fb").className="fb ok";$(g+"Fb").textContent="Doğru! "+(g==="ek"?r.q.iyi:r.q.acik);if(g==="ek")$("ekC").innerHTML=r.q.html;
+ $(g+"Nx").textContent=r.i+1<TUR[g]?"Sonraki":"Turu bitir";$(g+"Nx").classList.remove("hide")};$(g+"O").append(b)})}
+["ek","de"].forEach(g=>{$(g+"Nx").onclick=()=>{const r=R[g];if(++r.i<TUR[g]){soru(g);return}
+  G.rounds.push({t:Date.now(),g,lv:G.lv[g],n:TUR[g],ok:r.ok});G.rounds=G.rounds.slice(-600);gStore();const roz=r.ok>=TUR[g]*.8,n=mem.name?mem.name+", ":"";
+  $(g+"Play").classList.add("hide");$(g+"End").classList.remove("hide");$(g+"Say").textContent=`${r.ok} / ${TUR[g]}`;
+  $(g+"Msg").textContent=roz?`${n}rozet senin: Bugün sonuna kadar okudum!`:`${n}turu bitirdin. Acele etmeden okudukça yıldızlar artar.`};
+ $(g+"Yeni").onclick=()=>tur(g);
+ document.querySelectorAll(`#okuma [data-${g}lv]`).forEach(b=>{const v=+b.dataset[g+"lv"];b.classList.toggle("on",v===G.lv[g]);b.onclick=()=>{G.lv[g]=v;document.querySelectorAll(`#okuma [data-${g}lv]`).forEach(x=>x.classList.toggle("on",x===b));tur(g)}});
+ tur(g)});
+function oyunIlerleme(){const r=G.rounds,by={};r.forEach(x=>{const k=dayKey(x.t);(by[k]=by[k]||{ok:0,n:0,roz:0});by[k].ok+=x.ok;by[k].n+=x.n;if(x.ok>=x.n*.8)by[k].roz=1});const ks=Object.keys(by).sort();
+ $("oSum").innerHTML=`<div><b>${ks.filter(k=>by[k].roz).length}</b><span>rozetli gün: sonuna kadar okudum</span></div><div><b>${r.length}</b><span>bitirilen tur</span></div>`;
+ $("oDays").innerHTML=ks.length?ks.slice(-14).map(k=>{const p=Math.round(by[k].ok/by[k].n*100);return `<div class="bar"><span>${dayLabel(k)}</span><i class="${by[k].roz?"best":""}" style="width:${Math.max(4,p)}%"></i><span>%${p}</span></div>`}).join(""):"<p class='empty'>Bir tur bitirince burada görünecek.</p>"}
 
 show();next();hBest();
 })();
