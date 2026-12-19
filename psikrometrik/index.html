@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Psikrometrik hesaplayıcı</title>
+<meta name="claude:search" content="Nemli hava için etkileşimli psikrometrik hesaplayıcı. Giriş havasının sıcaklık ve nemini girip soğutma, ısıtma, evaporatif soğutma veya iki havanın karışımını hesaplar; çıkış hali, duyulur ve gizli yük, SHR ve yoğuşma suyu miktarını gösterir. Sonuçlar psikrometrik diyagram üzerinde çizilir. HVAC mühendisleri için ASHRAE formülleriyle çalışan bir hesap aracı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#111827,#e5e7eb);--mut:light-dark(#4b5563,#9ca3af);
+--line:light-dark(#e5e7eb,#243045);--panel:light-dark(#f3f6fb,#121b2e);--brand:#0d4fa3;--brandt:light-dark(#0d4fa3,#7fb0ff);
+--acc:light-dark(#e8590c,#ff8a3d);--warn:light-dark(#fff4e5,#2a1d0c);--warnb:light-dark(#f0a04b,#8a5a1c);
+--imp:light-dark(#eef1f6,#0f1626);--grid:light-dark(#e3e8f0,#1c2740);--sat:light-dark(#0d4fa3,#7fb0ff);--rhc:light-dark(#9db6dc,#35507e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#fff;padding:18px 16px}
+header div,main{max-width:1240px;margin:0 auto}
+header h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.05;font-weight:700}
+header p{margin:6px 0 0;opacity:.85;font-size:14px}
+main{padding:16px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){main{grid-template-columns:380px minmax(0,1fr)}#inputs{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}}
+section{background:var(--panel);border-radius:12px;padding:14px}
+h2{font-size:15px;margin:0 0 10px;font-weight:600;color:var(--brandt)}
+#inputs section+section{margin-top:12px}
+.f{display:grid;gap:4px;margin-bottom:10px}
+.f[hidden],.row[hidden],[data-w][hidden]{display:none}
+label{font-size:13px;color:var(--mut)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+input,select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--brandt);outline-offset:1px}
+input.bad{border-color:var(--acc)}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--brand);background:var(--bg);color:var(--brandt);cursor:pointer}
+button.pri{background:var(--brand);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.hint{font-size:13px;color:var(--mut);margin:2px 0 0}
+#finding{font-size:clamp(19px,2.4vw,24px);line-height:1.3;font-weight:600;margin:0 0 12px}
+#err{background:var(--warn);border:1px solid var(--warnb);border-radius:8px;padding:10px 12px;margin:0 0 12px}
+#err:empty{display:none}
+#warns{margin:0 0 12px;padding:0;list-style:none}
+#warns li{background:var(--warn);border-left:4px solid var(--warnb);padding:8px 10px;border-radius:6px;margin-bottom:6px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.15;font-weight:700}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi.a b{color:var(--acc)}
+#chartbox{background:var(--bg);border-radius:10px;padding:6px}
+svg{display:block;width:100%;touch-action:none;user-select:none}
+svg text{font:11px Inter,system-ui,sans-serif;fill:var(--mut)}
+#readout{font-size:13px;color:var(--mut);min-height:20px;margin:6px 4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--bg);border-radius:10px;overflow:hidden}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{color:var(--brandt);font-weight:600}
+.scroll{overflow-x:auto}
+details{margin-top:14px;font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--brandt);min-height:32px}
+details ul{padding-left:18px;margin:6px 0}
+.ok{color:light-dark(#127a3a,#5fd08a)}.no{color:var(--acc)}
+.guide{background:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:14px}
+.guide p{margin:6px 0}.guide ul,.guide ol{margin:6px 0;padding-left:20px}.guide li{margin-bottom:6px}
+.guide li.cur{background:var(--panel);outline:2px solid var(--acc);border-radius:6px;padding:4px 6px}
+.guide [hidden]{display:none}
+.terms dt{font-weight:600;margin-top:8px}.terms dd{margin:2px 0 0;color:var(--mut)}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div><h1>Psikrometrik hesaplayıcı</h1><p>AKAS Mühendislik · nemli hava hesapları · ASHRAE Fundamentals 2017 formülleri</p></div></header>
+<main>
+<div id="inputs">
+<section>
+<h2>Ortam</h2>
+<div class="row">
+<div class="f"><label for="alt">Rakım (m)</label><input id="alt" inputmode="decimal" value="0"></div>
+<div class="f"><label for="pres">Basınç (kPa)</label><input id="pres" inputmode="decimal" value="101,325"></div>
+</div>
+<p class="hint">Birini değiştirin, öteki hesaplanır.</p>
+</section>
+<section>
+<h2>Giriş havası (1)</h2>
+<div class="f"><label for="t1">Kuru termometre sıcaklığı (°C)</label><input id="t1" inputmode="decimal" value="30"></div>
+<div class="row">
+<div class="f"><label for="k1">İkinci değer</label><select id="k1"></select></div>
+<div class="f"><label for="x1" id="x1l">Değer</label><input id="x1" inputmode="decimal" value="60"></div>
+</div>
+</section>
+<section>
+<h2>İşlem</h2>
+<div class="f"><label for="proc">Ne yapılıyor?</label>
+<select id="proc">
+<option value="hal">Sadece hal noktası</option>
+<option value="cool" selected>Soğutma (serpantin)</option>
+<option value="heat">Isıtma</option>
+<option value="evap">Evaporatif (adyabatik) soğutma</option>
+<option value="mix">İki havanın karışımı</option>
+</select></div>
+<div class="f" data-w="cool.*"><label for="cm">Çıkışı nasıl belirleyelim?</label>
+<select id="cm">
+<option value="q">1. Çekilen ısı (ideal serpantin)</option>
+<option value="qshr">2. Çekilen ısı + SHR</option>
+<option value="qadp">3. Çekilen ısı + ADP</option>
+<option value="adpbf">4. ADP + by-pass faktörü</option>
+<option value="t2">5. Çıkış sıcaklığı (ideal serpantin)</option>
+<option value="s2">6. Çıkış hali (sıcaklık + ikinci değer)</option>
+</select>
+<p class="hint" id="cmhint"></p></div>
+<div class="f" data-w="heat.*"><label for="hm">Çıkışı nasıl belirleyelim?</label>
+<select id="hm"><option value="q">Verilen ısı</option><option value="t">Çıkış sıcaklığı</option></select></div>
+<details id="rehber" class="guide">
+<summary>Rehber: bu seçenekler ne demek, ne zaman kullanılır?</summary>
+<div data-w="hal.*">
+<p>Tek bir havanın bütün özelliklerini verir. En sık kullanımı terleme kontrolüdür: bir yüzeyin (kanal, boru, cam, duvar) sıcaklığı havanın <b>çiy noktası</b>nın altındaysa o yüzeyde su yoğuşur.</p>
+</div>
+<div data-w="cool.*">
+<p><b>Serpantinde gerçekte ne olur?</b> Havanın bir kısmı soğuk kanatlara değer, neredeyse serpantin yüzey sıcaklığına (ADP) kadar soğur ve nemini bırakır. Bir kısmı kanatların arasından değmeden geçer. Çıkan hava bu ikisinin karışımıdır, bu yüzden genelde %85–95 bağıl nemle çıkar.</p>
+<p>Altı seçenek aynı fiziği anlatır. Aralarındaki fark, elinizde hangi bilginin olduğudur:</p>
+<ul class="pick">
+<li>Katalogda kW ve SHR (ya da duyulur kapasite) yazıyorsa: <b>2</b></li>
+<li>kW biliniyor ve serpantin yüzey sıcaklığını tahmin edebiliyorsanız: <b>3</b></li>
+<li>Serpantini siz seçiyor ya da tasarlıyorsanız: <b>4</b></li>
+<li>Sahada giriş ve çıkış havasını ölçtüyseniz: <b>6</b></li>
+<li>Elinizde sadece kW ya da istenen çıkış sıcaklığı varsa, kaba tahmin için: <b>1</b> veya <b>5</b></li>
+</ul>
+<ol class="opts">
+<li data-opt="q"><b>Çekilen ısı (ideal serpantin).</b> Havanın tamamı önce çiy noktasına kadar soğur, sonra doyma eğrisi boyunca nem bırakarak soğumaya devam eder varsayımı. Gerçekte böyle olmaz: aynı kW için çıkış sıcaklığını olduğundan düşük, yoğuşmayı olduğundan az gösterir. Kaba tahmin içindir.</li>
+<li data-opt="qshr"><b>Çekilen ısı + SHR.</b> Toplam yükün ne kadarının sıcaklığı düşürmeye (duyulur), ne kadarının nemi almaya (gizli) gittiğini SHR ile siz verirsiniz. Cihaz kataloğunda toplam ve duyulur kapasite ayrı yazıyorsa SHR = duyulur ÷ toplam. Konfor klimasında tipik olarak 0,70–0,85.</li>
+<li data-opt="qadp"><b>Çekilen ısı + ADP.</b> kW’yi ve serpantin yüzey sıcaklığını (ADP) verirsiniz. Çıkış, diyagramda giriş noktasıyla ADP’yi birleştiren çizginin üzerinde bulunur; by-pass faktörünü program hesaplar. Soğuk sulu serpantinde ADP kabaca ortalama su sıcaklığının biraz üstündedir.</li>
+<li data-opt="adpbf"><b>ADP + by-pass faktörü.</b> Gerçeğe en yakın model. By-pass faktörü, kanatlara hiç değmeden geçen hava payıdır. Sıra sayısı arttıkça ve kanatlar sıklaştıkça küçülür; tipik değerler 0,05–0,30. Yükü ve yoğuşmayı program bulur.</li>
+<li data-opt="t2"><b>Çıkış sıcaklığı (ideal serpantin).</b> “Havayı şu sıcaklığa indirirsem ne kadar yük ve su çıkar?” sorusuna hızlı cevap. Çıkış sıcaklığı çiy noktasının altındaysa havanın %100 nemle çıktığını varsayar; gerçekte gizli yük biraz daha fazla çıkar.</li>
+<li data-opt="s2"><b>Çıkış hali (sıcaklık + ikinci değer).</b> Giriş ve çıkışı siz verirsiniz, program gerçek çekilen yükü ve yoğuşan suyu hesaplar. Sahada ölçüm yaptıysanız en güvenilir sonuç budur, çünkü hiçbir varsayım yoktur.</li>
+</ol>
+</div>
+<div data-w="heat.*">
+<p>Isıtmada havaya su eklenmez ya da alınmaz, nem oranı sabit kalır. Hava ısındıkça bağıl nemi düşer; kışın konfor için ayrıca nemlendirme gerekebilir.</p>
+<ul>
+<li data-opt="q"><b>Verilen ısı.</b> Bataryanın kW’si biliniyorsa havanın kaç dereceye çıkacağını bulur.</li>
+<li data-opt="t"><b>Çıkış sıcaklığı.</b> Havayı istediğiniz sıcaklığa çıkarmak için kaç kW gerektiğini bulur.</li>
+</ul>
+</div>
+<div data-w="evap.*">
+<p>Hava ıslak bir pedden ya da su sisinden geçer, suyu buharlaştırırken kendisi soğur. Dışarıdan ısı alınmaz, yaş termometre sıcaklığı sabit kalır.</p>
+<p><b>Doyma verimi</b>, havanın yaş termometre sıcaklığına ne kadar yaklaştığıdır. %100 olsa hava yaş termometre sıcaklığına kadar iner; pedli soğutucularda tipik olarak %70–90. Kuru ve sıcak havada çok işe yarar, nemli havada (Mersin yazı gibi) etkisi azdır.</p>
+</div>
+<div data-w="mix.*">
+<p>İki havanın birleşmesi; en sık örneği taze hava ile dönüş havasının karışımı. Karışım, diyagramda iki noktayı birleştiren çizginin üzerinde, debisi büyük olan havaya daha yakın bir yere düşer.</p>
+<p>Çok soğuk ve çok nemli iki hava karışırsa nokta doyma eğrisinin üstüne düşebilir. O zaman havada sis oluşur; program ayrılan su miktarını da gösterir.</p>
+</div>
+<p class="hint">Terimlerin kısa açıklamaları sayfanın altında, “Terimler” bölümünde.</p>
+</details>
+<div class="row" data-w="cool.* heat.* evap.* mix.*">
+<div class="f"><label for="flow" id="flowl">Hava debisi</label><input id="flow" inputmode="decimal" value="10000"></div>
+<div class="f"><label for="fu">Birim</label><select id="fu"><option value="m3h">m³/h</option><option value="m3s">m³/s</option><option value="kgs">kg/s kuru hava</option></select></div>
+</div>
+<p class="hint" data-w="cool.* heat.* evap.* mix.*">Hacimsel debi kendi giriş koşulundaki havaya göre alınır.</p>
+<div class="f" data-w="cool.q cool.qshr cool.qadp heat.q"><label for="q" id="ql">Çekilen ısı (kW)</label><input id="q" inputmode="decimal" value="40"></div>
+<div class="f" data-w="cool.qshr"><label for="shr">SHR (duyulur / toplam)</label><input id="shr" inputmode="decimal" value="0,75"></div>
+<div class="f" data-w="cool.qadp cool.adpbf"><label for="adp">ADP, serpantin cihaz çiy noktası (°C)</label><input id="adp" inputmode="decimal" value="10"></div>
+<div class="f" data-w="cool.adpbf"><label for="bf">By-pass faktörü (0–1)</label><input id="bf" inputmode="decimal" value="0,15"></div>
+<div class="f" data-w="cool.t2 cool.s2 heat.t"><label for="t2">Çıkış kuru termometre sıcaklığı (°C)</label><input id="t2" inputmode="decimal" value="14"></div>
+<div class="row" data-w="cool.s2">
+<div class="f"><label for="k2">İkinci değer</label><select id="k2"></select></div>
+<div class="f"><label for="x2" id="x2l">Değer</label><input id="x2" inputmode="decimal" value="90"></div>
+</div>
+<div class="f" data-w="evap.*"><label for="eff">Doyma verimi (%)</label><input id="eff" inputmode="decimal" value="85"></div>
+<div data-w="mix.*">
+<h2 style="margin-top:6px">Hava 2</h2>
+<div class="f"><label for="t3">Kuru termometre sıcaklığı (°C)</label><input id="t3" inputmode="decimal" value="5"></div>
+<div class="row">
+<div class="f"><label for="k3">İkinci değer</label><select id="k3"></select></div>
+<div class="f"><label for="x3" id="x3l">Değer</label><input id="x3" inputmode="decimal" value="80"></div>
+</div>
+<div class="f"><label for="flow2">Hava 2 debisi (aynı birim)</label><input id="flow2" inputmode="decimal" value="3000"></div>
+</div>
+</section>
+<section>
+<div class="btns"><button id="copy" class="pri" type="button">Sonuçları kopyala</button><button id="reset" type="button">Varsayılana dön</button></div>
+<p class="hint" id="copynote"></p>
+</section>
+</div>
+<div id="results">
+<p id="finding"></p>
+<div id="err"></div>
+<ul id="warns"></ul>
+<div class="kpis" id="kpis"></div>
+<div id="chartbox"><svg id="chart" role="img" aria-label="Psikrometrik diyagram"></svg><p id="readout">Diyagram üzerinde gezinin ya da dokunun: o noktanın hali burada görünür.</p></div>
+<h2 style="margin-top:18px">Hal noktaları</h2>
+<div class="scroll"><table id="states"></table></div>
+<details><summary>Terimler</summary><dl class="terms">
+<dt>Kuru termometre sıcaklığı</dt><dd>Normal termometrenin gösterdiği hava sıcaklığı.</dd>
+<dt>Yaş termometre sıcaklığı</dt><dd>Haznesi ıslak bezle sarılı termometrenin gösterdiği sıcaklık. Su buharlaştıkça soğur; hava ne kadar kuruysa kuru termometreden o kadar düşüktür.</dd>
+<dt>Çiy noktası</dt><dd>Hava bu sıcaklığa kadar soğutulursa nemi yoğuşmaya başlar.</dd>
+<dt>Bağıl nem</dt><dd>Havadaki nemin, o sıcaklıkta tutabileceği en fazla neme oranı (%).</dd>
+<dt>Nem oranı</dt><dd>1 kg kuru havadaki su buharı miktarı (g/kg). Sadece su eklenir ya da alınırsa değişir.</dd>
+<dt>Entalpi</dt><dd>1 kg kuru havanın, içindeki nemle birlikte taşıdığı toplam ısı (kJ/kg).</dd>
+<dt>Duyulur ısı</dt><dd>Sıcaklığı değiştiren ısı.</dd>
+<dt>Gizli ısı</dt><dd>Nemi yoğuşturmak ya da buharlaştırmak için harcanan ısı; sıcaklığı değiştirmez.</dd>
+<dt>SHR</dt><dd>Duyulur ısının toplam ısıya oranı. 1 ise hiç nem alınmıyor demektir.</dd>
+<dt>ADP (cihaz çiy noktası)</dt><dd>Serpantinin etkin yüzey sıcaklığı. Kanatlara değen hava bu sıcaklığa kadar soğuyup doymuş hale gelir.</dd>
+<dt>By-pass faktörü</dt><dd>Serpantin kanatlarına değmeden geçen hava payı (0–1).</dd>
+<dt>Temas faktörü</dt><dd>1 − by-pass faktörü; kanatlara değen hava payı.</dd>
+<dt>İdeal serpantin</dt><dd>Havanın tamamının önce çiy noktasına, sonra doyma eğrisi boyunca soğuduğu teorik durum. Gerçek serpantinler böyle çalışmaz.</dd>
+<dt>Doyma eğrisi</dt><dd>Diyagramdaki %100 bağıl nem çizgisi. Üstündeki bölgede hava fazla suyu sis olarak taşır.</dd>
+</dl></details>
+<details><summary>Varsayımlar ve formüller</summary><ul>
+<li>Nemli havada doyma basıncı f·pws alınır; f gerçek gaz düzeltme faktörüdür (deniz seviyesinde 1,004–1,005, Buck 1996 yaklaşımı). Bu sayede sonuçlar ASHRAE tablolarıyla örtüşür.</li>
+<li>Doyma basıncı: Hyland-Wexler denklemleri (ASHRAE Fundamentals 2017, Bölüm 1, denk. 5–6); 0 °C altı buz üzerine.</li>
+<li>Nem oranı W = 0,621945·pw/(p−pw); entalpi h = 1,006·t + W·(2501 + 1,86·t) kJ/kg kuru hava; özgül hacim v = 0,287042·(t+273,15)·(1+1,607858·W)/p.</li>
+<li>Yaş termometre: termodinamik yaş termometre (ASHRAE denk. 33–35), iteratif çözüm. Bağıl nem pw/pws olarak tanımlıdır.</li>
+<li>İdeal serpantin: hava önce nem oranı sabit kalarak çiy noktasına kadar soğur, sonra doyma eğrisi boyunca yoğuşarak soğur. Gerçek serpantinlerde çıkış genelde %90–95 bağıl nemdedir; daha gerçekçi sonuç için ADP + by-pass yöntemini kullanın.</li>
+<li>ADP yöntemi: çıkış hali giriş noktası ile ADP’yi birleştiren doğru üzerindedir; BF = 1 − temas faktörü.</li>
+<li>Serpantin yükü: Q = ṁa·[(h1 − h2) − (W1 − W2)·hw], yoğuşma suyu çıkış sıcaklığında ayrılır kabul edilir (hw = 4,186·t). Duyulur kısım h(t1,W2) − h(t2,W2), gizli kısım h(t1,W1) − h(t1,W2).</li>
+<li>Evaporatif soğutma: yaş termometre sıcaklığı sabit; t2 = t1 − verim·(t1 − twb).</li>
+<li>Karışım: kuru hava kütlesine göre ağırlıklı W ve h. Karışım doyma eğrisinin üstüne düşerse sis (sıvı damlacık) oluşur; denge sıcaklığı hesaplanır.</li>
+<li>Rakımdan basınç: p = 101,325·(1 − 2,25577·10⁻⁵·Z)^5,2559 kPa.</li>
+</ul></details>
+<details id="tests"><summary id="testsum">Doğrulama testleri</summary><ul id="testlist"></ul>
+<p class="hint">Referans değerler ASHRAE Fundamentals Psikrometri bölümündeki Tablo 2 (101,325 kPa’da nemli havanın özellikleri) ve Tablo 3’ten (suyun doyma basıncı) alındı. Doymuş nem oranı −10…40 °C arasında tabloyla %0,01’den az farklı. Entalpide 0,1 kJ/kg’a kadar fark, tablonun gerçek gaz entalpisi kullanmasından gelir.</p></details>
+</div>
+</main>
+<footer><p><b>Kaynak:</b> ASHRAE Handbook, Fundamentals 2017, Bölüm 1 (Psikrometri). Saf su doyma basıncı Hyland-Wexler denklemleri; nem oranı W = 0,621945·f·pws/(p − f·pws); entalpi h = 1,006·t + W·(2501 + 1,86·t); yaş termometre ASHRAE denk. 33–35; serpantin yükü Q = ṁ·[(h1 − h2) − (W1 − W2)·hw]. Gerçek gaz düzeltme faktörü f için Buck (1996).</p>Mühendislik ön hesabı içindir; tasarım kararında sonuçları kendi kontrolünüzle doğrulayın.</footer>
+<script>
+/* AKAS psikrometri hesap motoru — ASHRAE Handbook Fundamentals (2017), Bölüm 1 */
+const PSY = (() => {
+  const K = 273.15;
+  // Doyma basıncı, kPa (Hyland-Wexler / ASHRAE denk. 5 ve 6)
+  function pws(t) {
+    const T = t + K;
+    let ln;
+    if (t < 0) {
+      ln = -5.6745359e3 / T + 6.3925247 - 9.677843e-3 * T + 6.2215701e-7 * T * T +
+        2.0747825e-9 * T ** 3 - 9.484024e-13 * T ** 4 + 4.1635019 * Math.log(T);
+    } else {
+      ln = -5.8002206e3 / T + 1.3914993 - 4.8640239e-2 * T + 4.1764768e-5 * T * T -
+        1.4452093e-8 * T ** 3 + 6.5459673 * Math.log(T);
+    }
+    return Math.exp(ln) / 1000;
+  }
+  // Gerçek gaz düzeltme (enhancement) faktörü f(t,p): nemli havada doymuş buhar kısmi basıncı
+  // saf sudakinden biraz yüksektir (ASHRAE Fundamentals Bölüm 1, Tablo 4 ve denk. 23).
+  // Yaklaşım: Buck (1996), p hPa: su üzeri 1+1e-4[7,2+P(0,0320+5,9e-6 t²)], buz üzeri 1+1e-4[2,2+P(0,0383+6,4e-6 t²)].
+  function fEnh(t, p) {
+    const P = p * 10;
+    return t >= 0 ? 1 + 1e-4 * (7.2 + P * (0.032 + 5.9e-6 * t * t))
+                  : 1 + 1e-4 * (2.2 + P * (0.0383 + 6.4e-6 * t * t));
+  }
+  const psat = (t, p) => fEnh(t, p) * pws(t);                 // nemli havada doyma kısmi basıncı, kPa
+  const Wpw = (pw, p) => 0.621945 * pw / (p - pw);          // kg/kg
+  const pwW = (W, p) => p * W / (0.621945 + W);              // kPa
+  const Ws = (t, p) => { const s = psat(t, p); return s >= p ? Infinity : Wpw(s, p); };
+  const h = (t, W) => 1.006 * t + W * (2501 + 1.86 * t);    // kJ/kg kuru hava
+  const v = (t, W, p) => 0.287042 * (t + K) * (1 + 1.607858 * W) / p; // m³/kg kuru hava
+  const tHW = (hh, W) => (hh - 2501 * W) / (1.006 + 1.86 * W);
+  const hw = t => 4.186 * t;                                 // yoğuşma suyu entalpisi, kJ/kg
+  const pAlt = z => 101.325 * (1 - 2.25577e-5 * z) ** 5.2559;
+  const zP = p => (1 - (p / 101.325) ** (1 / 5.2559)) / 2.25577e-5;
+
+  function Wtwb(t, twb, p) {
+    const w = Ws(twb, p);
+    if (twb >= 0) return ((2501 - 2.326 * twb) * w - 1.006 * (t - twb)) / (2501 + 1.86 * t - 4.186 * twb);
+    return ((2830 - 0.24 * twb) * w - 1.006 * (t - twb)) / (2830 + 1.86 * t - 2.1 * twb);
+  }
+  function root(f, a, b) {
+    let fa = f(a), fb = f(b);
+    if (!(fa * fb <= 0)) return NaN;
+    for (let i = 0; i < 200 && b - a > 1e-10; i++) {
+      const m = (a + b) / 2, fm = f(m);
+      if ((fm > 0) === (fa > 0)) { a = m; fa = fm; } else { b = m; }
+    }
+    return (a + b) / 2;
+  }
+  const tdp = (W, p) => W <= 0 ? NaN : root(x => psat(x, p) - pwW(W, p), -100, 200);
+  const twb = (t, W, p) => root(x => Wtwb(t, x, p) - W, -100, t);
+  // Doymuş hal (sıcaklık t) için: h(t,Ws) + fazla su * hw = H  → t
+  const tSatH = (H, Wtot, p, lo, hi) =>
+    root(x => h(x, Ws(x, p)) + (Wtot - Ws(x, p)) * hw(x) - H, lo, hi);
+
+  function state(t, W, p) {
+    const ps = psat(t, p), pw = pwW(W, p), vv = v(t, W, p);
+    return {
+      t, W, p, pw, pws: ps, rh: 100 * pw / ps, h: h(t, W), v: vv, rho: (1 + W) / vv,
+      tdp: tdp(W, p), twb: twb(t, W, p), Ws: Ws(t, p), mu: W / Ws(t, p)
+    };
+  }
+  // Giriş çifti: kuru termometre + (rh | twb | tdp | w [g/kg] | h)
+  function fromPair(t, kind, x, p) {
+    let W;
+    if (kind === 'rh') {
+      if (x < 0 || x > 100) throw 'Bağıl nem 0–100 % arasında olmalı.';
+      W = Wpw(x / 100 * psat(t, p), p);
+    } else if (kind === 'twb') {
+      if (x > t + 1e-9) throw 'Yaş termometre sıcaklığı kuru termometreden büyük olamaz.';
+      W = Wtwb(t, x, p);
+    } else if (kind === 'tdp') {
+      if (x > t + 1e-9) throw 'Çiy noktası kuru termometre sıcaklığından büyük olamaz.';
+      W = Wpw(psat(x, p), p);
+    } else if (kind === 'w') {
+      W = x / 1000;
+    } else if (kind === 'h') {
+      W = (x - 1.006 * t) / (2501 + 1.86 * t);
+    } else throw 'Bilinmeyen giriş.';
+    if (!(W >= 0)) throw 'Bu değerlerle nem oranı negatif çıkıyor; değerleri kontrol edin.';
+    if (W > Ws(t, p) * 1.000001) throw 'Bu hal doyma eğrisinin üstünde (bağıl nem %100’ü aşıyor).';
+    return state(t, W, p);
+  }
+  const satPath = (a, b, p, n = 24) => {
+    const r = [];
+    for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; r.push([x, Ws(x, p)]); }
+    return r;
+  };
+
+  // ---- Soğutma ----
+  // İdeal: önce duyulur (W sabit) çiy noktasına kadar, sonra doyma eğrisi boyunca
+  function coolQ(s1, q) {
+    const p = s1.p, qs = s1.h - h(s1.tdp, s1.W);
+    if (q <= qs) {
+      const t2 = tHW(s1.h - q, s1.W);
+      return { s2: state(t2, s1.W, p), path: [[s1.t, s1.W], [t2, s1.W]] };
+    }
+    const t2 = root(x => s1.h - h(x, Ws(x, p)) - (s1.W - Ws(x, p)) * hw(x) - q, -60, s1.tdp);
+    if (isNaN(t2)) throw 'Çekilen ısı çok büyük; hava -60 °C altına iner.';
+    return { s2: state(t2, Ws(t2, p), p), path: [[s1.t, s1.W], ...satPath(s1.tdp, t2, p)] };
+  }
+  function coolT(s1, t2) {
+    const p = s1.p;
+    if (t2 > s1.t) throw 'Soğutmada çıkış sıcaklığı girişten büyük olamaz.';
+    if (t2 >= s1.tdp) return { s2: state(t2, s1.W, p), path: [[s1.t, s1.W], [t2, s1.W]] };
+    return { s2: state(t2, Ws(t2, p), p), path: [[s1.t, s1.W], ...satPath(s1.tdp, t2, p)] };
+  }
+  function coolSHR(s1, q, shr) {
+    if (!(shr > 0 && shr <= 1)) throw 'SHR 0 ile 1 arasında olmalı.';
+    let t2 = s1.t, W2 = s1.W;
+    for (let i = 0; i < 100; i++) {
+      const dh = q + (s1.W - W2) * hw(t2);
+      const Wn = s1.W - (1 - shr) * dh / (2501 + 1.86 * s1.t);
+      const tn = s1.t - shr * dh / (1.006 + 1.86 * Wn);
+      if (Math.abs(tn - t2) < 1e-9 && Math.abs(Wn - W2) < 1e-12) { t2 = tn; W2 = Wn; break; }
+      t2 = tn; W2 = Wn;
+    }
+    const warn = [];
+    if (W2 < 0) throw 'Bu SHR ile havadaki nemin tamamı yetmiyor; SHR’yi artırın.';
+    if (W2 > Ws(t2, s1.p) * 1.000001) warn.push('Bu Q ve SHR ile çıkış doyma eğrisinin üstüne düşüyor (fiziksel değil). SHR’yi artırın ya da Q’yu azaltın.');
+    return { s2: state(t2, Math.max(W2, 0), s1.p), path: [[s1.t, s1.W], [t2, W2]], warn };
+  }
+  // ADP (cihaz çiy noktası) doğrusu: 1 → ADP
+  function adpLine(s1, tadp) {
+    const p = s1.p, warn = [];
+    if (tadp >= s1.t) throw 'ADP giriş sıcaklığından düşük olmalı.';
+    let Wa = Ws(tadp, p), dry = false;
+    if (tadp >= s1.tdp) { Wa = s1.W; dry = true; warn.push('ADP, giriş havasının çiy noktasının (' + s1.tdp.toFixed(1) + ' °C) üstünde: serpantin kuru çalışır, yoğuşma olmaz.'); }
+    for (let i = 1; i < 20 && !dry; i++) {
+      const s = i / 20, t = s1.t + s * (tadp - s1.t), W = s1.W + s * (Wa - s1.W);
+      if (W > Ws(t, p) * 1.0005) { warn.push('1 → ADP doğrusu doyma eğrisini kesiyor; bu ADP bu giriş havası için tutarlı değil.'); break; }
+    }
+    const P = s => [s1.t + s * (tadp - s1.t), s1.W + s * (Wa - s1.W)];
+    return { P, Wa, dry, warn };
+  }
+  function coolADPq(s1, tadp, q) {
+    const L = adpLine(s1, tadp);
+    const g = s => { const [t, W] = L.P(s); return s1.h - h(t, W) - (s1.W - W) * hw(t) - q; };
+    const qmax = g(1) + q;
+    if (qmax < q) throw 'Bu ADP ile çekilebilecek en fazla ısı ' + qmax.toFixed(2) + ' kJ/kg (kuru hava). Q’yu azaltın ya da ADP’yi düşürün.';
+    const s = root(g, 0, 1), [t2, W2] = L.P(s);
+    return { s2: state(t2, W2, s1.p), path: [[s1.t, s1.W], [t2, W2]], adp: [tadp, L.Wa], bf: 1 - s, warn: L.warn };
+  }
+  function coolADPbf(s1, tadp, bf) {
+    if (!(bf >= 0 && bf < 1)) throw 'By-pass faktörü 0 ile 1 arasında olmalı (1 hariç).';
+    const L = adpLine(s1, tadp), [t2, W2] = L.P(1 - bf);
+    return { s2: state(t2, W2, s1.p), path: [[s1.t, s1.W], [t2, W2]], adp: [tadp, L.Wa], bf, warn: L.warn };
+  }
+  function coolTo(s1, s2) {
+    const warn = [];
+    if (s2.W > s1.W && s2.t < s1.t) warn.push('Çıkış nem oranı girişten büyük: bu bir soğutma serpantini işlemi değil.');
+    return { s2, path: [[s1.t, s1.W], [s2.t, s2.W]], warn };
+  }
+
+  // ---- Isıtma (W sabit) ----
+  const heatQ = (s1, q) => { const t2 = tHW(s1.h + q, s1.W); return { s2: state(t2, s1.W, s1.p), path: [[s1.t, s1.W], [t2, s1.W]] }; };
+  const heatT = (s1, t2) => {
+    if (t2 < s1.t) throw 'Isıtmada çıkış sıcaklığı girişten küçük olamaz.';
+    return { s2: state(t2, s1.W, s1.p), path: [[s1.t, s1.W], [t2, s1.W]] };
+  };
+  // ---- Evaporatif (adyabatik) soğutma: yaş termometre sabit ----
+  function evap(s1, eff) {
+    if (!(eff >= 0 && eff <= 100)) throw 'Verim 0–100 % arasında olmalı.';
+    const t2 = s1.t - eff / 100 * (s1.t - s1.twb), W2 = Wtwb(t2, s1.twb, s1.p);
+    return { s2: state(t2, W2, s1.p), path: [[s1.t, s1.W], [t2, W2]] };
+  }
+  // ---- Karışım ----
+  function mix(s1, m1, s2, m2) {
+    const p = s1.p, m = m1 + m2;
+    if (!(m > 0)) throw 'Debiler sıfır olamaz.';
+    const W = (m1 * s1.W + m2 * s2.W) / m, H = (m1 * s1.h + m2 * s2.h) / m;
+    let t = tHW(H, W), fog = 0, s3;
+    if (W > Ws(t, p)) {
+      t = tSatH(H, W, p, t, tdp(W, p));
+      fog = W - Ws(t, p);
+      s3 = state(t, Ws(t, p), p);
+    } else s3 = state(t, W, p);
+    return { s3, fog, path: [[s1.t, s1.W], [s2.t, s2.W]] };
+  }
+  return { pws, psat, fEnh, Ws, h, v, hw, tHW, Wtwb, tdp, twb, state, fromPair, pAlt, zP, satPath,
+    coolQ, coolT, coolSHR, coolADPq, coolADPbf, coolTo, heatQ, heatT, evap, mix };
+})();
+{
+const $ = id => document.getElementById(id);
+const num = id => { const s = String($(id).value).trim().replace(/\s/g, '').replace(',', '.'); return s === '' ? NaN : Number(s); };
+const f = (x, d = 1) => Number.isFinite(x) ? x.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+const KINDS = [['rh', 'Bağıl nem (%)'], ['twb', 'Yaş termometre (°C)'], ['tdp', 'Çiy noktası (°C)'], ['w', 'Nem oranı (g/kg)'], ['h', 'Entalpi (kJ/kg)']];
+for (const k of ['k1', 'k2', 'k3']) $(k).innerHTML = KINDS.map(([v, l]) => `<option value="${v}">${l.replace(/ \(.*/, '')}</option>`).join('');
+const KEY = 'akas-psikrometri-v1';
+const FIELDS = [...document.querySelectorAll('input,select')].map(e => e.id);
+const DEF = Object.fromEntries(FIELDS.map(id => [id, $(id).value]));
+try { const sv = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const id in sv) if ($(id)) $(id).value = sv[id]; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(FIELDS.map(id => [id, $(id).value])))); } catch (e) {} };
+
+const HINT = {
+  q: 'Hava önce çiy noktasına kadar duyulur soğur, sonra doyma eğrisi boyunca yoğuşarak soğur. Teorik sınır durumudur.',
+  qshr: 'Toplam yükün duyulur payını siz verirsiniz; çıkış hali buna göre bulunur.',
+  qadp: 'Çıkış, giriş noktası ile ADP’yi birleştiren doğru üzerindedir. By-pass faktörü hesaplanır.',
+  adpbf: 'Klasik serpantin seçimi: ADP ve by-pass faktöründen çıkış hali ve yük bulunur.',
+  t2: 'Çıkış sıcaklığı çiy noktasının altındaysa hava doymuş (%100) çıkar.',
+  s2: 'Giriş ve çıkış hallerini siz verirsiniz; yük ve yoğuşma hesaplanır.'
+};
+const sync = () => {
+  const proc = $('proc').value, m = proc === 'cool' ? $('cm').value : proc === 'heat' ? $('hm').value : '-';
+  for (const el of document.querySelectorAll('[data-w]')) {
+    const w = el.dataset.w.split(' ');
+    el.hidden = !(w.includes(proc + '.' + m) || w.includes(proc + '.*'));
+  }
+  $('ql').textContent = proc === 'heat' ? 'Verilen ısı (kW)' : 'Çekilen ısı (kW)';
+  $('flowl').textContent = proc === 'mix' ? 'Hava 1 debisi' : 'Hava debisi';
+  $('cmhint').textContent = HINT[$('cm').value] || '';
+  for (const li of document.querySelectorAll('#rehber [data-opt]')) li.classList.toggle('cur', li.dataset.opt === m);
+  for (const [k, x] of [['k1', 'x1l'], ['k2', 'x2l'], ['k3', 'x3l']]) $(x).textContent = KINDS.find(a => a[0] === $(k).value)[1];
+};
+const need = (...ids) => {
+  const v = ids.map(num);
+  ids.forEach((id, i) => $(id).classList.toggle('bad', !Number.isFinite(v[i])));
+  const bad = ids.filter((id, i) => !Number.isFinite(v[i]));
+  if (bad.length) throw 'Şu alana sayı girin: ' + bad.map(id => document.querySelector(`label[for=${id}]`).textContent).join(', ') + '.';
+  return v;
+};
+const rangeT = (t, nm) => { if (t < -50 || t > 95) throw nm + ' −50…95 °C aralığında olmalı.'; };
+const massFlow = (V, s) => { const u = $('fu').value; if (!(V > 0)) throw 'Debi sıfırdan büyük olmalı.'; return u === 'kgs' ? V : u === 'm3s' ? V / s.v : V / 3600 / s.v; };
+
+let last = null, textOut = '';
+const ROWS = [['Kuru termometre', '°C', s => f(s.t, 2)], ['Yaş termometre', '°C', s => f(s.twb, 2)], ['Çiy noktası', '°C', s => f(s.tdp, 2)],
+  ['Bağıl nem', '%', s => f(s.rh, 1)], ['Nem oranı', 'g/kg', s => f(s.W * 1000, 2)], ['Entalpi', 'kJ/kg', s => f(s.h, 2)],
+  ['Özgül hacim', 'm³/kg', s => f(s.v, 4)], ['Yoğunluk', 'kg/m³', s => f(s.rho, 4)], ['Su buharı basıncı', 'kPa', s => f(s.pw, 4)],
+  ['Doyma derecesi', '%', s => f(s.mu * 100, 1)]];
+
+function calc() {
+  sync(); save();
+  for (const e of document.querySelectorAll('input.bad')) e.classList.remove('bad');
+  const warns = [], kp = [];
+  let finding = '', cols = [], plot = { pts: [], path: null, extra: [] };
+  try {
+    const [pr] = need('pres'); if (pr < 50 || pr > 110) throw 'Basınç 50–110 kPa aralığında olmalı.';
+    const [t1, x1] = need('t1', 'x1'); rangeT(t1, 'Giriş sıcaklığı');
+    const s1 = PSY.fromPair(t1, $('k1').value, x1, pr);
+    const proc = $('proc').value;
+    cols.push(['Giriş (1)', s1]); plot.pts.push(['1', s1]);
+    if (proc === 'hal') {
+      finding = `Çiy noktası ${f(s1.tdp)} °C: sıcaklığı bunun altında olan bir yüzeyde bu hava yoğuşur (terleme yapar).`;
+      kp.push(['Yaş termometre', f(s1.twb, 1) + ' °C'], ['Çiy noktası', f(s1.tdp, 1) + ' °C', 1], ['Nem oranı', f(s1.W * 1000, 2) + ' g/kg'], ['Entalpi', f(s1.h, 1) + ' kJ/kg']);
+    } else if (proc === 'cool') {
+      const [V] = need('flow'); const ma = massFlow(V, s1), m = $('cm').value;
+      let r;
+      if (m === 'q') { const [q] = need('q'); if (q < 0) throw 'Çekilen ısı pozitif olmalı.'; r = PSY.coolQ(s1, q / ma); }
+      else if (m === 'qshr') { const [q, shr] = need('q', 'shr'); r = PSY.coolSHR(s1, q / ma, shr); }
+      else if (m === 'qadp') { const [q, a] = need('q', 'adp'); r = PSY.coolADPq(s1, a, q / ma); }
+      else if (m === 'adpbf') { const [a, bf] = need('adp', 'bf'); r = PSY.coolADPbf(s1, a, bf); }
+      else if (m === 't2') { const [t2] = need('t2'); rangeT(t2, 'Çıkış sıcaklığı'); r = PSY.coolT(s1, t2); }
+      else { const [t2, x2] = need('t2', 'x2'); rangeT(t2, 'Çıkış sıcaklığı'); r = PSY.coolTo(s1, PSY.fromPair(t2, $('k2').value, x2, pr)); }
+      const s2 = r.s2; warns.push(...(r.warn || []));
+      const hs = PSY.h(s1.t, s2.W) - PSY.h(s2.t, s2.W), hl = PSY.h(s1.t, s1.W) - PSY.h(s1.t, s2.W), dw = s1.W - s2.W, hwc = dw * PSY.hw(s2.t);
+      const Qs = ma * hs, Ql = ma * hl, Qw = ma * hwc, Qt = Qs + Ql - Qw, cond = ma * dw * 3600;
+      cols.push(['Çıkış (2)', s2]); plot.pts.push(['2', s2]); plot.path = r.path;
+      if (r.adp) { plot.extra.push(['ADP', r.adp]); plot.adpLine = [[s1.t, s1.W], r.adp]; }
+      const c = cond > 0.0005 ? `${f(cond, 1)} L/h su yoğuşur` : 'yoğuşma olmaz';
+      finding = `Hava ${f(s1.t)} °C’den ${f(s2.t)} °C’ye soğur, bağıl nem %${f(s2.rh, 0)} olur ve ${c}.`;
+      kp.push(['Toplam serpantin yükü', f(Qt, 2) + ' kW', 1], ['Duyulur', f(Qs, 2) + ' kW'], ['Gizli', f(Ql, 2) + ' kW'], ['SHR', f(hs / (hs + hl), 3)],
+        ['Yoğuşma suyu', f(Math.max(cond, 0), 2) + ' L/h', 1], ['Çıkış nem oranı', f(s2.W * 1000, 2) + ' g/kg']);
+      if (r.bf !== undefined) kp.push(['By-pass faktörü', f(r.bf, 3)], ['Temas faktörü', f(1 - r.bf, 3)]);
+      kp.push(['Kuru hava debisi', f(ma, 3) + ' kg/s'], ['Çıkış hava debisi', f(ma * s2.v * 3600, 0) + ' m³/h']);
+      if (Qw > 0.0005) kp.push(['Yoğuşma suyuyla giden ısı', f(Qw, 3) + ' kW']);
+      if (cond < -0.0005) warns.push('Çıkışın nem oranı girişten yüksek: hava nem kazanıyor, serpantinde bu olmaz.');
+      if (s2.rh > 99.5 && (m === 'q' || m === 't2')) warns.push('İdeal serpantin varsayımıyla hava doymuş çıkar. Gerçek serpantinde çıkış genelde %90–95 bağıl nemdedir.');
+    } else if (proc === 'heat') {
+      const [V] = need('flow'); const ma = massFlow(V, s1);
+      let r;
+      if ($('hm').value === 'q') { const [q] = need('q'); if (q < 0) throw 'Verilen ısı pozitif olmalı.'; r = PSY.heatQ(s1, q / ma); }
+      else { const [t2] = need('t2'); rangeT(t2, 'Çıkış sıcaklığı'); r = PSY.heatT(s1, t2); }
+      const s2 = r.s2; rangeT(s2.t, 'Çıkış sıcaklığı');
+      cols.push(['Çıkış (2)', s2]); plot.pts.push(['2', s2]); plot.path = r.path;
+      const Q = ma * (s2.h - s1.h);
+      finding = `Hava ${f(s1.t)} °C’den ${f(s2.t)} °C’ye ısınır, nem oranı aynı kalır, bağıl nem %${f(s2.rh, 0)} olur (girişte %${f(s1.rh, 0)}).`;
+      kp.push(['Isıtma yükü', f(Q, 2) + ' kW', 1], ['Çıkış bağıl nem', '%' + f(s2.rh, 1)], ['Kuru hava debisi', f(ma, 3) + ' kg/s'], ['Çıkış hava debisi', f(ma * s2.v * 3600, 0) + ' m³/h']);
+    } else if (proc === 'evap') {
+      const [V, eff] = need('flow', 'eff'); const ma = massFlow(V, s1);
+      const r = PSY.evap(s1, eff), s2 = r.s2;
+      cols.push(['Çıkış (2)', s2]); plot.pts.push(['2', s2]); plot.path = r.path;
+      const water = ma * (s2.W - s1.W) * 3600, Qs = ma * (1.006 + 1.86 * s2.W) * (s1.t - s2.t);
+      finding = `Hava ${f(s1.t)} °C’den ${f(s2.t)} °C’ye soğur, bağıl nem %${f(s2.rh, 0)} olur; ${f(water, 1)} L/h su buharlaşır.`;
+      kp.push(['Buharlaşan su', f(water, 2) + ' L/h', 1], ['Duyulur soğutma etkisi', f(Qs, 2) + ' kW'], ['Çıkış bağıl nem', '%' + f(s2.rh, 1)], ['Yaş termometre (sabit)', f(s1.twb, 2) + ' °C']);
+    } else if (proc === 'mix') {
+      const [V1, t3, x3, V2] = need('flow', 't3', 'x3', 'flow2'); rangeT(t3, 'Hava 2 sıcaklığı');
+      const s2 = PSY.fromPair(t3, $('k3').value, x3, pr);
+      const m1 = massFlow(V1, s1), m2 = massFlow(V2, s2), r = PSY.mix(s1, m1, s2, m2), s3 = r.s3;
+      cols.push(['Hava 2', s2], ['Karışım (3)', s3]); plot.pts.push(['2', s2], ['3', s3]); plot.mixLine = r.path;
+      finding = `Karışım ${f(s3.t)} °C ve %${f(s3.rh, 0)} bağıl nemde olur` + (r.fog > 0 ? `; karışımda ${f((m1 + m2) * r.fog * 3600, 1)} kg/h su sis olarak ayrılır.` : ', sis oluşmaz.');
+      kp.push(['Karışım sıcaklığı', f(s3.t, 2) + ' °C', 1], ['Karışım bağıl nem', '%' + f(s3.rh, 1)], ['Hava 1 oranı', '%' + f(100 * m1 / (m1 + m2), 1)], ['Toplam kuru hava', f(m1 + m2, 3) + ' kg/s'], ['Karışım debisi', f((m1 + m2) * s3.v * 3600, 0) + ' m³/h']);
+      if (r.fog > 0) { kp.push(['Sis (sıvı su)', f((m1 + m2) * r.fog * 3600, 2) + ' kg/h', 1]); warns.push('Karışım noktası doyma eğrisinin üstüne düşüyor: havada sis oluşur, karışım doymuş halde dengeye gelir.'); }
+    }
+    $('err').textContent = '';
+    last = { cols, plot };
+  } catch (e) {
+    $('err').textContent = typeof e === 'string' ? e : 'Hesaplanamadı: ' + e.message;
+    finding = ''; kp.length = 0;
+    last = last && { cols: [], plot: { pts: [], path: null, extra: [] } };
+  }
+  $('finding').textContent = finding;
+  $('warns').innerHTML = warns.map(w => `<li>${w}</li>`).join('');
+  $('kpis').innerHTML = kp.map(([l, v, a]) => `<div class="kpi${a ? ' a' : ''}"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('states').innerHTML = cols.length ? `<thead><tr><th>Özellik</th>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>` +
+    ROWS.map(([n, u, g]) => `<tr><td>${n} <small>(${u})</small></td>${cols.map(c => `<td>${g(c[1])}</td>`).join('')}</tr>`).join('') + '</tbody>' : '';
+  textOut = [finding, ...warns, '', ...kp.map(([l, v]) => `${l}: ${v}`), '', ['Özellik', ...cols.map(c => c[0])].join('\t'),
+    ...ROWS.map(([n, u, g]) => [`${n} (${u})`, ...cols.map(c => g(c[1]))].join('\t')), '', `Basınç: ${f(num('pres'), 3)} kPa`].join('\n');
+  draw();
+}
+
+// ---- Diyagram ----
+const svg = $('chart'), NS = 'http://www.w3.org/2000/svg';
+let map = null;
+function draw() {
+  const W = svg.clientWidth || 600, H = Math.max(300, Math.min(560, W * 0.66));
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  const p = Number.isFinite(num('pres')) ? num('pres') : 101.325;
+  const pl = last?.plot || { pts: [] };
+  const all = [...pl.pts.map(a => [a[1].t, a[1].W]), ...(pl.path || []), ...(pl.extra || []).map(e => e[1])];
+  let t0 = -10, t1 = 50, w1 = 30;
+  for (const [t, w] of all) { if (t - 3 < t0) t0 = Math.floor((t - 3) / 5) * 5; if (t + 3 > t1) t1 = Math.ceil((t + 3) / 5) * 5; if (w * 1000 + 2 > w1) w1 = Math.ceil((w * 1000 + 2) / 5) * 5; }
+  t0 = Math.max(t0, -40); t1 = Math.min(t1, 95); w1 = Math.min(w1, 200);
+  const L = 34, R = W < 480 ? 34 : 42, T = 12, B = 30, pw = W - L - R, ph = H - T - B;
+  const X = t => L + (t - t0) / (t1 - t0) * pw, Y = w => T + ph - w * 1000 / w1 * ph;
+  map = { X, Y, t0, t1, w1, L, R, T, B, pw, ph, p };
+  const P = a => a.map(([t, w], i) => (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(w).toFixed(1)).join('');
+  const sat = []; for (let t = t0; t <= t1 + 1e-9; t += 0.5) { const w = PSY.Ws(t, p); sat.push([t, Math.min(w, w1 / 1000 * 1.2)]); }
+  let s = `<defs><clipPath id="cp"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>`;
+  s += `<g clip-path="url(#cp)">`;
+  s += `<path d="${P(sat)}L${X(t1)} ${T - 5}L${X(t0)} ${T - 5}Z" fill="var(--imp)"/>`;
+  const step = (t1 - t0) > 70 ? 10 : 5, wstep = w1 > 40 ? 10 : w1 > 20 ? 2 : 1;
+  for (let t = Math.ceil(t0 / step) * step; t <= t1; t += step) { const ws = Math.min(PSY.Ws(t, p), w1 / 1000); s += `<line x1="${X(t)}" x2="${X(t)}" y1="${Y(0)}" y2="${Y(ws)}" stroke="var(--grid)"/>`; }
+  for (let w = wstep; w <= w1; w += wstep) { const tl = PSY.tdp(w / 1000, p); s += `<line x1="${X(Math.max(tl, t0))}" x2="${X(t1)}" y1="${Y(w / 1000)}" y2="${Y(w / 1000)}" stroke="var(--grid)"/>`; }
+  for (let H2 = Math.ceil(PSY.h(t0, 0) / 10) * 10; H2 <= PSY.h(t1, PSY.Ws(t1, p)); H2 += 10) {
+    let tsat = NaN; { let lo = -60, hi = 95; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; (PSY.h(m, PSY.Ws(m, p)) > H2) ? hi = m : lo = m; } tsat = (lo + hi) / 2; }
+    const tz = H2 / 1.006; const seg = [[tsat, PSY.Ws(tsat, p)], [tz, 0]];
+    s += `<path d="${P(seg)}" stroke="var(--rhc)" stroke-dasharray="3 4" fill="none"/>`;
+    if (tsat > t0 + 1 && Y(PSY.Ws(tsat, p)) > T + 10) s += `<text x="${X(tsat) - 3}" y="${Y(PSY.Ws(tsat, p)) - 3}" text-anchor="end">${H2}</text>`;
+  }
+  for (let rh = 10; rh < 100; rh += 10) {
+    const c = []; for (let t = t0; t <= t1 + 1e-9; t += 0.5) c.push([t, rh / 100 * PSY.psat(t, p) * 0.621945 / (p - rh / 100 * PSY.psat(t, p))]);
+    s += `<path d="${P(c)}" stroke="var(--rhc)" fill="none"/>`;
+    let lab = c.findLast(([t, w]) => w <= w1 / 1000 * 0.97) || c[c.length - 1];
+    const ix = c.indexOf(lab), lt = c[Math.max(0, ix - (ix === c.length - 1 ? 4 : 2))];
+    s += `<text x="${X(lt[0])}" y="${Y(lt[1]) - 3}" text-anchor="middle">%${rh}</text>`;
+  }
+  s += `<path d="${P(sat)}" stroke="var(--sat)" stroke-width="2" fill="none"/>`;
+  if (pl.adpLine) s += `<path d="${P(pl.adpLine)}" stroke="var(--acc)" stroke-dasharray="5 4" fill="none" opacity=".7"/>`;
+  if (pl.mixLine) s += `<path d="${P(pl.mixLine)}" stroke="var(--acc)" stroke-width="2.5" fill="none"/>`;
+  if (pl.path) s += `<path d="${P(pl.path)}" stroke="var(--acc)" stroke-width="3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>`;
+  s += `</g>`;
+  s += `<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="none" stroke="var(--line)"/>`;
+  for (let t = Math.ceil(t0 / step) * step; t <= t1; t += step) s += `<text x="${X(t)}" y="${H - B + 16}" text-anchor="middle">${t}</text>`;
+  const lstep = wstep * (ph / (w1 / wstep) < 16 ? Math.ceil(16 / (ph / (w1 / wstep))) : 1);
+  for (let w = 0; w <= w1; w += lstep) s += `<text x="${W - R + 4}" y="${Y(w / 1000) + 4}">${w}</text>`;
+  s += `<text x="${L + pw / 2}" y="${H - 2}" text-anchor="middle">Kuru termometre sıcaklığı, °C</text>`;
+  s += `<text transform="translate(${W - 4} ${T + ph / 2}) rotate(-90)" text-anchor="middle">Nem oranı, g/kg</text>`;
+  s += `<text x="${L + 6}" y="${T + 14}">Kesik çizgiler: entalpi, kJ/kg</text>`;
+  for (const [n, [t, w]] of pl.extra || []) s += `<g><rect x="${X(t) - 4}" y="${Y(w) - 4}" width="8" height="8" fill="var(--bg)" stroke="var(--acc)" stroke-width="2"/><text x="${X(t) - 8}" y="${Y(w) + 4}" text-anchor="end" style="fill:var(--ink);font-weight:600">${n}</text></g>`;
+  for (const [n, st] of pl.pts) s += `<g><circle cx="${X(st.t)}" cy="${Y(st.W)}" r="6" fill="var(--brand)" stroke="#fff" stroke-width="2"/><text x="${X(st.t) + 9}" y="${Y(st.W) - 7}" style="fill:var(--ink);font-weight:700;font-size:13px">${n}</text></g>`;
+  s += `<line id="cx" stroke="var(--mut)" stroke-dasharray="2 3" visibility="hidden"/><line id="cy" stroke="var(--mut)" stroke-dasharray="2 3" visibility="hidden"/>`;
+  svg.innerHTML = s;
+}
+function probe(e) {
+  if (!map) return;
+  const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, sx = vb.width / r.width;
+  const x = (e.clientX - r.left) * sx, y = (e.clientY - r.top) * sx, { L, T, pw, ph, t0, t1, w1, p } = map;
+  const cx = $('cx'), cy = $('cy');
+  if (x < L || x > L + pw || y < T || y > T + ph) { cx?.setAttribute('visibility', 'hidden'); cy?.setAttribute('visibility', 'hidden'); return; }
+  const t = t0 + (x - L) / pw * (t1 - t0), W = (T + ph - y) / ph * w1 / 1000;
+  if (W > PSY.Ws(t, p)) { $('readout').textContent = `${f(t)} °C, ${f(W * 1000, 1)} g/kg: doyma eğrisinin üstü (sis bölgesi).`; return; }
+  const st = PSY.state(t, W, p);
+  for (const [el, a] of [[cx, [x, x, T, T + ph]], [cy, [L, L + pw, y, y]]]) { el.setAttribute('x1', a[0]); el.setAttribute('x2', a[1]); el.setAttribute('y1', a[2]); el.setAttribute('y2', a[3]); el.setAttribute('visibility', 'visible'); }
+  $('readout').textContent = `${f(t)} °C · %${f(st.rh, 0)} BN · ${f(W * 1000, 1)} g/kg · yaş ${f(st.twb)} °C · çiy ${f(st.tdp)} °C · h ${f(st.h)} kJ/kg`;
+}
+svg.addEventListener('pointermove', probe); svg.addEventListener('pointerdown', probe);
+const ro = new ResizeObserver(() => draw()); ro.observe(svg);
+
+// ---- Olaylar ----
+$('alt').addEventListener('input', () => { const z = num('alt'); if (Number.isFinite(z) && z > -500 && z < 6000) $('pres').value = f(PSY.pAlt(z), 3); });
+$('pres').addEventListener('input', () => { const p = num('pres'); if (Number.isFinite(p) && p > 40) $('alt').value = f(PSY.zP(p), 0).replace(/\./g, ''); });
+const KDEF = { rh: 60, twb: 24, tdp: 21, w: 16, h: 71 };
+for (const [k, x] of [['k1', 'x1'], ['k2', 'x2'], ['k3', 'x3']]) $(k).addEventListener('change', () => { $(x).value = String(KDEF[$(k).value]); });
+document.addEventListener('input', calc); document.addEventListener('change', calc);
+$('reset').addEventListener('click', () => { for (const id of FIELDS) $(id).value = DEF[id]; calc(); $('copynote').textContent = 'Varsayılan değerlere dönüldü.'; });
+$('copy').addEventListener('click', () => {
+  navigator.clipboard.writeText(textOut).then(() => { $('copynote').textContent = 'Kopyalandı. Excel ya da e-postaya yapıştırabilirsiniz.'; })
+    .catch(() => { $('copynote').textContent = 'Tarayıcı kopyalamaya izin vermedi.'; });
+});
+
+// ---- Doğrulama testleri (referans: ASHRAE Fundamentals, Bölüm 1, Tablo 2 ve 3, 101,325 kPa) ----
+{
+  const p = 101.325, tests = [], ok = (n, a, b, tol) => tests.push([n, a, b, Math.abs(a - b) <= tol]);
+  ok('Saf su doyma basıncı 20 °C (kPa), Tablo 3', PSY.pws(20), 2.3388, 0.00005);
+  ok('Saf su doyma basıncı 30 °C (kPa), Tablo 3', PSY.pws(30), 4.2460, 0.00005);
+  ok('Buz üzerinde doyma basıncı 0 °C (kPa), Tablo 3', PSY.pws(-1e-9), 0.61115, 0.00002);
+  for (const [t, w] of [[-10, 1.6062], [0, 3.7895], [10, 7.661], [20, 14.758], [30, 27.329], [40, 49.141]])
+    ok(`Doymuş nem oranı ${t} °C (g/kg), Tablo 2`, PSY.Ws(t, p) * 1000, w, w * 0.0002);
+  for (const [t, hs] of [[20, 57.555], [30, 100.006]])
+    ok(`Doymuş entalpi ${t} °C (kJ/kg), Tablo 2 (±0,1)`, PSY.h(t, PSY.Ws(t, p)), hs, 0.1);
+  const s = PSY.fromPair(30, 'twb', 20, p);
+  ok('30 °C / yaş 20 °C → nem oranı (g/kg), ASHRAE denk. 33', s.W * 1000, 10.579, 0.002);
+  ok('Ters hesap: bağıl nemden yaş termometre (°C)', PSY.fromPair(30, 'rh', s.rh, p).twb, 20, 0.0005);
+  ok('Ters hesap: çiy noktasından nem oranı (g/kg)', PSY.fromPair(30, 'tdp', s.tdp, p).W * 1000, s.W * 1000, 0.0001);
+  const s1 = PSY.fromPair(30, 'rh', 60, p), r = PSY.coolQ(s1, 15), s2 = r.s2;
+  ok('Soğutma enerji dengesi (kJ/kg)', (s1.h - s2.h) - (s1.W - s2.W) * PSY.hw(s2.t), 15, 1e-6);
+  const m = PSY.mix(PSY.fromPair(-5, 'rh', 90, p), 1, PSY.fromPair(35, 'rh', 95, p), 1);
+  ok('Karışım enerji dengesi (kJ/kg)', m.s3.h + m.fog * PSY.hw(m.s3.t), (PSY.fromPair(-5, 'rh', 90, p).h + PSY.fromPair(35, 'rh', 95, p).h) / 2, 1e-6);
+  const pass = tests.filter(t => t[3]).length;
+  $('testsum').textContent = `Doğrulama testleri: ${pass}/${tests.length} geçti`;
+  $('testlist').innerHTML = tests.map(([n, a, b, g]) => `<li class="${g ? 'ok' : 'no'}">${g ? '✓' : '✗'} ${n}: ${f(a, 5)} (beklenen ${f(b, 5)})</li>`).join('');
+}
+calc();
+}
+</script>
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
