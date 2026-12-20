@@ -16,6 +16,10 @@
       "rewrite": "/carpim/index.html"
     },
     {
+      "route": "/psikrometrik",
+      "rewrite": "/psikrometrik/index.html"
+    },
+    {
       "route": "/images/*.webp",
       "headers": {
         "Cache-Control": "public, max-age=2592000"
@@ -72,25 +76,9 @@
       }
     }
   ],
-  "navigationFallback": {
-    "rewrite": "/index.html",
-    "exclude": [
-      "/matik",
-      "/matik/*",
-      "/robots.txt",
-      "/sitemap.xml",
-      "/images/*",
-      "/styles.css",
-      "/favicon.ico",
-      "/favicon-*.png",
-      "/apple-touch-icon.png",
-      "/carpim",
-      "/carpim/*",
-      "/site.webmanifest",
-      "/*.html",
-      "/llms.txt",
-      "/.well-known/*",
-      "/*.{txt,json,xml,webmanifest}"
-    ]
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/404.html"
+    }
   }
 }
