@@ -69,6 +69,45 @@ jobs:
           api_location: "" # Api source code path - optional
           output_location: "" # Built app content directory - optional
           ###### End of Repository/Build Configurations ######
+      - name: IndexNow ile Bing'e bildir
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request
+          SITE = "https://www.akasmuhendislik.com.tr/"
+          KEY = "d4e2b3d7975141cea6ec4b6e65480d25"
+          def git(*a):
+              return subprocess.run(["git", *a], capture_output=True, text=True).stdout
+          def norm(t):  # stil sürüm eki (?v=...) değişikliklerini yok say
+              return re.sub(r"\?v=\d+", "", t)
+          xml = git("show", "HEAD:sitemap.xml")
+          urls = re.findall(r"<loc>([^<]+)</loc>", xml)
+          def path(u):
+              return u[len(SITE):] or "index.html"
+          before = os.environ.get("BEFORE", "")
+          if "indexnow: tümü" in os.environ.get("COMMIT_MSG", "") or not before or set(before) == {"0"}:
+              send = urls
+          else:
+              send = [u for u in urls
+                      if norm(git("show", f"{before}:{path(u)}")) != norm(git("show", f"HEAD:{path(u)}"))]
+          if not send:
+              print("Değişen sayfa yok, IndexNow bildirimi gönderilmedi.")
+              raise SystemExit(0)
+          body = json.dumps({"host": "www.akasmuhendislik.com.tr", "key": KEY,
+                             "keyLocation": SITE + KEY + ".txt", "urlList": send}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("IndexNow yanıtı:", r.status, "-", len(send), "adres:", *send, sep="\n")
+          except urllib.error.HTTPError as e:
+              print("IndexNow hata:", e.code, e.read()[:300])
+              raise SystemExit(1)
+          PY
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
