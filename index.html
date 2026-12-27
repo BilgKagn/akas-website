@@ -271,6 +271,22 @@
             .wa-float svg { width: 26px; height: 26px; }
         }
         .mobile-menu-open .wa-float { display: none; }
+        /* Hakkımızda */
+        .about-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
+        @media (min-width: 1024px) { .about-grid { grid-template-columns: 7fr 5fr; gap: 56px; } }
+        .about-text p { color: #374151; font-size: 1.0625rem; line-height: 1.75; margin: 0 0 18px; }
+        .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #e5e7eb; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; margin-top: 28px; }
+        .about-fact { background: #ffffff; padding: 16px 18px; }
+        .about-fact dt { font-size: 0.8125rem; font-weight: 500; color: #6b7280; margin-bottom: 4px; }
+        .about-fact dd { margin: 0; font-size: 1rem; font-weight: 600; color: #111827; }
+        .about-photo { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; background: #f3f4f6; box-shadow: 0 10px 30px rgba(0,0,0,0.10); }
+        .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .about-areas { margin-top: 20px; padding: 18px 20px; border-left: 3px solid #0D4FA3; background: #f9fafb; border-radius: 0 10px 10px 0; }
+        .about-areas h3 { font-size: 0.9375rem; font-weight: 700; color: #111827; margin: 0 0 6px; }
+        .about-areas p { margin: 0; color: #4b5563; font-size: 0.9375rem; line-height: 1.6; }
+        .about-process-title { text-align: center; margin: 72px 0 48px; }
+        .about-process-title h3 { font-size: 1.5rem; font-weight: 700; color: #111827; margin: 0; }
+        @media (min-width: 768px) { .about-process-title h3 { font-size: 1.875rem; } }
     </style>
     
     <!-- Schema.org Structured Data for SEO -->
@@ -656,15 +672,43 @@
         </div>
     </section>
 
-    <!-- Ne Yapıyoruz - Pipeline Timeline -->
+    <!-- Hakkımızda -->
     <section id="about" class="py-12 md:py-20" style="scroll-margin-top: 60px;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div class="text-center mb-20">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Ne Yapıyoruz?</h2>
-                <p class="text-lg text-gray-600 max-w-2xl mx-auto mt-4">
-                    Mekanik tesisat ve iklimlendirme alanında anahtar teslim çözümler sunuyoruz
-                </p>
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Hakkımızda</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto mt-4">Doğru mühendislik, doğru uygulama</p>
                 <div class="w-24 h-1 bg-primary mx-auto mt-6"></div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Akas Mühendislik, Mersin merkezli bir mekanik tesisat ve iklimlendirme taahhüt firmasıdır. Fabrikalarda, depolarda ve ticari binalarda basınçlı hava, yangın söndürme, iklimlendirme, proses ve paslanmaz çelik boru sistemlerinin tasarımını, kurulumunu ve devreye alınmasını yapıyoruz.</p>
+                    <p>İşimizin odağında sahadaki gerçek sorunlar var: basınç düşümü, yoğuşma, enerji kaybı, yetersiz kapasite. Bunları doğru hesapla ve özenli montajla çözüyoruz. Daikin yetkili bayisiyiz; ama asıl işimiz uygulama. Cihazı satıp bırakmıyor, sistemi kurup çalışır halde teslim ediyoruz.</p>
+                    <p>Merkezimiz Mersin’de, Türkiye’nin her yerinde iş yapıyoruz. Projeyi ilk görüşmeden devreye almaya kadar kendimiz takip ediyoruz.</p>
+
+                    <dl class="about-facts">
+                        <div class="about-fact"><dt>Merkez</dt><dd>Mersin</dd></div>
+                        <div class="about-fact"><dt>Hizmet bölgesi</dt><dd>Türkiye geneli</dd></div>
+                        <div class="about-fact"><dt>Saha tecrübesi</dt><dd>15+ yıl</dd></div>
+                        <div class="about-fact"><dt>Yetki</dt><dd>Daikin yetkili bayi</dd></div>
+                    </dl>
+                </div>
+
+                <div>
+                    <div class="about-photo">
+                        <img src="images/industrial-mechanical.webp" alt="Akas Mühendislik saha uygulaması" loading="lazy" width="800" height="600">
+                    </div>
+                    <div class="about-areas">
+                        <h3>Çalıştığımız alanlar</h3>
+                        <p>Sanayi tesisleri, gıda ve ilaç üretimi, depolar, ticari ve kamu binaları.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-process-title">
+                <h3>Nasıl çalışıyoruz?</h3>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto mt-4">Mekanik tesisat ve iklimlendirme alanında anahtar teslim çözümler sunuyoruz</p>
             </div>
 
             <!-- Timeline -->
@@ -686,9 +730,9 @@
                             </div>
                         </div>
                         <!-- Content -->
-                        <h3 class="text-xl font-bold text-gray-900 text-center mb-3">Analiz Ediyoruz</h3>
+                        <h4 class="text-xl font-bold text-gray-900 text-center mb-3">Analiz Ediyoruz</h4>
                         <p class="text-sm text-gray-600 text-center leading-relaxed">
-                            Projenizi ve ihtiyaçlarınızı analiz ediyoruz
+                            Sahayı yerinde görüp ihtiyacı ve mevcut sorunu netleştiriyoruz
                         </p>
                     </div>
 
@@ -701,9 +745,9 @@
                                 </svg>
                             </div>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900 text-center mb-3">Çözüm Üretiyoruz</h3>
+                        <h4 class="text-xl font-bold text-gray-900 text-center mb-3">Çözüm Üretiyoruz</h4>
                         <p class="text-sm text-gray-600 text-center leading-relaxed">
-                            Detaylı mühendislik çözümleri hazırlıyoruz
+                            Hesabı yapıp ekipmanı ve boru güzergâhını belirliyoruz
                         </p>
                     </div>
 
@@ -717,9 +761,9 @@
                                 </svg>
                             </div>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900 text-center mb-3">Kurulum Yapıyoruz</h3>
+                        <h4 class="text-xl font-bold text-gray-900 text-center mb-3">Kurulum Yapıyoruz</h4>
                         <p class="text-sm text-gray-600 text-center leading-relaxed">
-                            Profesyonel ekibimizle kaliteli kurulum yapıyoruz
+                            Ekibimizle projeye uygun, özenli montaj yapıyoruz
                         </p>
                     </div>
 
@@ -732,9 +776,9 @@
                                 </svg>
                             </div>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900 text-center mb-3">Devreye Alıyoruz</h3>
+                        <h4 class="text-xl font-bold text-gray-900 text-center mb-3">Devreye Alıyoruz</h4>
                         <p class="text-sm text-gray-600 text-center leading-relaxed">
-                            Tüm sistemin uyumlu çalışmasını sağlıyoruz
+                            Testleri yapıp sistemi ayarlı ve çalışır halde teslim ediyoruz
                         </p>
                     </div>
 
@@ -747,9 +791,9 @@
                                 </svg>
                             </div>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900 text-center mb-3">Destekliyoruz</h3>
+                        <h4 class="text-xl font-bold text-gray-900 text-center mb-3">Destekliyoruz</h4>
                         <p class="text-sm text-gray-600 text-center leading-relaxed">
-                            Yaptığımız işin arkasında duruyoruz
+                            Teslimden sonra da yaptığımız işin arkasında duruyoruz
                         </p>
                     </div>
 
